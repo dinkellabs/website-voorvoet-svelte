@@ -77,6 +77,15 @@ function langOf(pathname: string): 'nl' | 'de' | 'en' {
   return segment === 'de' || segment === 'en' ? segment : 'nl';
 }
 
+function isDecodable(pathname: string): boolean {
+  try {
+    decodeURI(pathname);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function safeReferrerHost(referrer: string | undefined): string {
   if (!referrer) return '';
   try {
@@ -164,6 +173,15 @@ export const handle: Handle = async ({ event, resolve }) => {
   const log = withRequestId(requestId);
 
   log.info({ method: event.request.method, path: pathname }, 'incoming request');
+
+  // A path that is not valid percent-encoded UTF-8 (scanners send /%c0/) is
+  // answered here. For such a path SvelteKit runs this hook outside the
+  // try/catch that turns a thrown redirect() into a response, so any of the
+  // redirects below would become an unhandled rejection and Node would exit.
+  if (!isDecodable(pathname)) {
+    log.info({ status: 400, path: pathname }, 'undecodable path rejected');
+    return new Response('Bad Request', { status: 400 });
+  }
 
   const requestHost = event.url.hostname.toLowerCase();
   const canonical = canonicalOrigin();
