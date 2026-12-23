@@ -77,6 +77,17 @@ function langOf(pathname: string): 'nl' | 'de' | 'en' {
   return segment === 'de' || segment === 'en' ? segment : 'nl';
 }
 
+// Returns the decoded value rather than a boolean on purpose: the bundler
+// treats decodeURI() as pure and drops a call whose result is unused, which
+// silently turned an earlier `decodeURI(p); return true` into `return true`.
+function decodedPathname(pathname: string): string | null {
+  try {
+    return decodeURI(pathname);
+  } catch {
+    return null;
+  }
+}
+
 function safeReferrerHost(referrer: string | undefined): string {
   if (!referrer) return '';
   try {
@@ -164,6 +175,15 @@ export const handle: Handle = async ({ event, resolve }) => {
   const log = withRequestId(requestId);
 
   log.info({ method: event.request.method, path: pathname }, 'incoming request');
+
+  // A path that is not valid percent-encoded UTF-8 (scanners send /%c0/) is
+  // answered here. For such a path SvelteKit runs this hook outside the
+  // try/catch that turns a thrown redirect() into a response, so any of the
+  // redirects below would become an unhandled rejection and Node would exit.
+  if (decodedPathname(pathname) === null) {
+    log.info({ status: 400, path: pathname }, 'undecodable path rejected');
+    return new Response('Bad Request', { status: 400 });
+  }
 
   const requestHost = event.url.hostname.toLowerCase();
   const canonical = canonicalOrigin();
