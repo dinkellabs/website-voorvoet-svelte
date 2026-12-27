@@ -4,8 +4,8 @@
 
 | Tool | Version | Install |
 |------|---------|---------|
-| Node.js | 22 (LTS) | via `nvm` or `fnm`; `.nvmrc` is present |
-| pnpm | 10 | `corepack enable && corepack prepare pnpm@latest --activate` |
+| Node.js | 26 (LTS) | via `nvm` or `fnm`; `.nvmrc` is present |
+| pnpm | 10 | `npm install --global pnpm@10` |
 | pre-commit | latest | `pip install pre-commit` or `brew install pre-commit` |
 
 ## Setup
