@@ -238,7 +238,7 @@ reads and serves them.
 
 **SvelteKit does**: Data files are read directly in `+page.server.ts` load
 functions. The env vars are still supported to allow switching between
-`*_2025` and `*_2026` versions.
+the yearly versions (`reimbursements_2025`–`2027`, `pricing_2025`–`2026`).
 
 ---
 

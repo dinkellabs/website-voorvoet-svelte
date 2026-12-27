@@ -12,7 +12,7 @@ const pricingFiles = import.meta.glob<string>('./pricing_*.csv', {
   import: 'default',
 });
 
-const DEFAULT_REIMBURSEMENTS_FILE = 'reimbursements_2026.json';
+const DEFAULT_REIMBURSEMENTS_FILE = 'reimbursements_2027.json';
 const DEFAULT_PRICING_FILE = 'pricing_2026.csv';
 
 function selectFile<T>(

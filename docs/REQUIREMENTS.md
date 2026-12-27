@@ -73,7 +73,7 @@ This document is the single authoritative contract for rebuilding the VoorVoet p
 
 **Sections**:
 1. Hero
-2. Reimbursement Table — data from `reimbursements_2026.json` (verzekeraar, pakket, vergoeding)
+2. Reimbursement Table — data from `reimbursements_2027.json` (verzekeraar, pakket, vergoeding)
 3. Pricing Table — data from `pricing_2026.csv` (34 treatments with Euro prices)
 4. Starter CTA
 
@@ -336,7 +336,7 @@ src/content/blog/
 
 ### Static Data Files
 
-- `reimbursements_2026.json`: array of `{verzekeraar, pakket, vergoeding}`
+- `reimbursements_2027.json`: array of `{verzekeraar, pakket, vergoeding}`
 - `pricing_2026.csv`: `Behandeling,Prijs` (34 rows, Euro format)
 - `credits.ts`: Python packages + image credits (from `data/credits.py`)
 
@@ -387,7 +387,7 @@ src/content/blog/
 | SITE_URL                   | string  | https://voorvoet.nl  | no       |
 | UMAMI_SCRIPT_URL           | string  | -                    | no       |
 | UMAMI_WEBSITE_ID           | string  | -                    | no       |
-| REIMBURSEMENTS_DATA_FILE   | string  | reimbursements_2026.json | no   |
+| REIMBURSEMENTS_DATA_FILE   | string  | reimbursements_2027.json | no   |
 | PRICING_DATA_FILE          | string  | pricing_2026.csv     | no       |
 
 *Required for email sending to work. App starts without them but forms will fail.
