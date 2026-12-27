@@ -43,8 +43,10 @@
       {href}
       class="hero-cta__btn"
       target={isExternal ? '_blank' : undefined}
-      rel={isExternal ? 'noopener noreferrer' : undefined}>{m.cta_book_appointment()}</a
+      rel={isExternal ? 'noopener noreferrer' : undefined}
     >
+      {m.cta_book_appointment()}
+    </a>
   </div>
 </div>
 

@@ -307,16 +307,20 @@
                 font-size="60"
                 font-weight="bold"
                 fill="white"
-                text-anchor="middle">{rl.level}</text
+                text-anchor="middle"
               >
+                {rl.level}
+              </text>
               <text
                 x="100"
                 y="140"
                 font-family="Arial, sans-serif"
                 font-size="18"
                 fill="white"
-                text-anchor="middle">{rl.risk}</text
+                text-anchor="middle"
               >
+                {rl.risk}
+              </text>
             </svg>
           </div>
           <div class="risk-level-card__body">

@@ -217,8 +217,7 @@
       bind:value={$form.notes}
       aria-invalid={!!$errors.notes}
       rows={4}
-      maxlength={1000}
-    ></textarea>
+      maxlength={1000}></textarea>
     {#if $errors.notes}
       <p class="form-error">{translateFirstError($errors.notes)}</p>
     {/if}

@@ -1,7 +1,7 @@
 # Stage 1: Builder
-# node:22.23.4-slim pinned by digest for reproducible builds (Renovate/Dependabot can bump on a schedule).
-# Do not go below 22.23.4: it is the first 22.x whose bundled CA store distrusts the compromised eMudhra intermediates (Oct 2026).
-FROM node:22.23.4-slim@sha256:5991875dfb80938dd8a6ba3fe3e96fd04929e70792762b3319d8caadbbe229bc AS builder
+# node:24.24.0-slim pinned by digest for reproducible builds (Renovate/Dependabot can bump on a schedule).
+# Do not go below 24.22.1: it is the first 24.x whose bundled CA store distrusts the compromised eMudhra intermediates (Oct 2026).
+FROM node:24.24.0-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS builder
 
 WORKDIR /app
 
@@ -30,7 +30,7 @@ RUN pnpm prune --prod --config.confirmModulesPurge=false
 RUN node -e "const p=require('./package.json'); delete p.devDependencies; require('fs').writeFileSync('./package.json', JSON.stringify(p, null, 2));"
 
 # Stage 2: Runtime
-FROM node:22.23.4-slim@sha256:5991875dfb80938dd8a6ba3fe3e96fd04929e70792762b3319d8caadbbe229bc AS runtime
+FROM node:24.24.0-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS runtime
 
 WORKDIR /app
 

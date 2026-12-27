@@ -56,12 +56,16 @@
         .split(/(LinkedIn|GitHub)/) as part, i (i)}{#if part === 'LinkedIn'}<a
             href="https://linkedin.com/in/dennisbakhuis"
             target="_blank"
-            rel="noopener noreferrer">LinkedIn</a
-          >{:else if part === 'GitHub'}<a
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>{:else if part === 'GitHub'}<a
             href="https://github.com/dennisbakhuis"
             target="_blank"
-            rel="noopener noreferrer">GitHub</a
-          >{:else}{part}{/if}{/each}
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>{:else}{part}{/if}{/each}
     </p>
 
     <Title level={2} class="credits-section-title credits-section-title--sub">

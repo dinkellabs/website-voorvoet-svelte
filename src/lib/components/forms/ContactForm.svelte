@@ -209,8 +209,7 @@
       rows={5}
       maxlength={2000}
       required
-      use:localizedValidity={{ valueMissing: m.validation_required() }}
-    ></textarea>
+      use:localizedValidity={{ valueMissing: m.validation_required() }}></textarea>
     {#if $errors.description}
       <p class="form-error">{translateFirstError($errors.description)}</p>
     {/if}
