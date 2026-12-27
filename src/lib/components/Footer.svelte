@@ -30,10 +30,10 @@
       <div class="footer-grid">
         <div class="footer-logo">
           <img
-            src="/images/shared/podotherapeut_enschede_voorvoet_praktijk_voor_podotherapie_logo.svg"
+            src="/images/shared/voorvoet_praktijk_voor_podotherapie_logo.svg"
             alt={m.nav_logo_alt()}
             width="300"
-            height="60"
+            height="79"
             loading="lazy"
           />
         </div>

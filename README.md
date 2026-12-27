@@ -101,6 +101,7 @@ messages/               Paraglide i18n message files (nl.json, de.json, en.json)
 project.inlang/         inlang project settings
 docs/                   DEPLOY, RUNBOOK, MIGRATION, CONTRIBUTING guides
 reimbursements-scraper/ Scraper for the yearly insurer reimbursements
+brand/                 Logo files from the design studio
 price-list/             Excel price list and its conversion to CSV
 docker-compose.yml      App service (expects an upstream reverse proxy)
 Dockerfile              Multi-stage Node.js build
@@ -118,6 +119,7 @@ There is no database. Everything the site shows is a file in this repo, compiled
 | Blog posts                           | `src/content/blog/{nl,de,en}/*.md`                               | Per post        |
 | Blog images                          | `static/images/page_blog/<post file name>/`                      | Per post        |
 | Terms and privacy policy             | `src/content/legal/{nl,de,en}/*.md`, PDFs in `static/documents/` | When needed     |
+| Logo originals                       | `brand/logo/`                                                    | On a redesign   |
 | Image and software credits           | `src/lib/data/credits.ts`                                        | With new images |
 | Address and phone for search engines | `src/lib/seo/structured-data.ts`                                 | When needed     |
 | Settings and secrets                 | `.env`, described in `.env.example`                              | Per environment |
@@ -229,4 +231,4 @@ docker compose up --build
 
 Source code in this repository is licensed under the [Apache License 2.0](LICENSE).
 
-Content under `static/images/`, `docs/screenshots/`, `static/documents/`, `src/content/`, and the practice-specific copy in `messages/` is owned by VoorVoet and is **not** covered by the Apache License — see [NOTICE](NOTICE) for the full carve-out.
+Content under `static/images/`, `brand/`, `docs/screenshots/`, `static/documents/`, `src/content/`, and the practice-specific copy in `messages/` is owned by VoorVoet and is **not** covered by the Apache License — see [NOTICE](NOTICE) for the full carve-out.

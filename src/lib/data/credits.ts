@@ -466,7 +466,7 @@ export const IMAGES: ImageCredit[] = [
       en: 'VoorVoet Logo',
     },
     imagePath:
-      '/images/shared/podotherapeut_enschede_voorvoet_praktijk_voor_podotherapie_logo.svg',
+      '/images/shared/voorvoet_praktijk_voor_podotherapie_logo.svg',
     author: 'Kim Bakhuis',
     authorUrl: 'https://voorvoet.nl',
     source: 'VoorVoet',

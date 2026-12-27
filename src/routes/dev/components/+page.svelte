@@ -61,10 +61,10 @@
   <section class="demo-section">
     <h2>ResponsiveImage</h2>
     <ResponsiveImage
-      srcFallback="/images/shared/podotherapeut_enschede_voorvoet_praktijk_voor_podotherapie_logo.svg"
+      srcFallback="/images/shared/voorvoet_praktijk_voor_podotherapie_logo.svg"
       alt="VoorVoet logo"
       width={300}
-      height={60}
+      height={79}
     />
   </section>
 
