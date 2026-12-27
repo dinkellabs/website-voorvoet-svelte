@@ -48,6 +48,8 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/health"]
 
 # The app keeps ~20 MB alive; without limits Node lets garbage pile up to
-# several hundred MB before collecting it. Keep in step with `mem_limit` in
-# docker-compose.yml.
-CMD ["node", "--max-old-space-size=128", "--max-semi-space-size=2", "build"]
+# several hundred MB before collecting it. NODE_OPTIONS is a default: a compose
+# file sets its own heap size to match its `mem_limit`.
+ENV NODE_OPTIONS=--max-old-space-size=128
+
+CMD ["node", "--max-semi-space-size=2", "build"]

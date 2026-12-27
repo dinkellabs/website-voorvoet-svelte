@@ -205,7 +205,7 @@ The healthcheck (`/health` endpoint) must pass before the new container is consi
 
 ### Memory
 
-The container is limited to 256 MB (`mem_limit`), and the image starts Node with a 128 MB heap. The app keeps about 20 MB alive; measured use is roughly 35 MB on quiet traffic and 135 MB with 200 simultaneous connections. Compare with `docker stats` on the server. If you change `mem_limit`, change `--max-old-space-size` in the `Dockerfile` too.
+The container is limited to 256 MB (`mem_limit`), and the image starts Node with a 128 MB heap. The app keeps about 20 MB alive; measured use is roughly 35 MB on quiet traffic and 135 MB with 200 simultaneous connections. Compare with `docker stats` on the server. If you change `mem_limit`, set `NODE_OPTIONS=--max-old-space-size=<MB>` in the same compose file, at about half the limit.
 
 `docker-compose.yml` checks health with `wget`, which images up to 0.4.9 do not contain. When rolling back to one of those, restore the older `docker-compose.yml` as well.
 
