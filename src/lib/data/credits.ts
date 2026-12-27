@@ -1,9 +1,3 @@
-export interface PythonPackage {
-  name: string;
-  url: string;
-  desc: { nl: string; de: string; en: string };
-}
-
 export interface ImageCredit {
   category: string;
   desc: { nl: string; de: string; en: string };
@@ -13,63 +7,6 @@ export interface ImageCredit {
   source: string;
   sourceUrl: string | null;
 }
-
-export const PYTHON_PACKAGES: PythonPackage[] = [
-  {
-    name: 'SvelteKit',
-    url: 'https://kit.svelte.dev',
-    desc: {
-      nl: 'Full-stack web framework voor Svelte',
-      de: 'Full-Stack-Webframework für Svelte',
-      en: 'Full-stack web framework for Svelte',
-    },
-  },
-  {
-    name: 'Svelte',
-    url: 'https://svelte.dev',
-    desc: {
-      nl: 'Reactief UI framework voor het web',
-      de: 'Reaktives UI-Framework für das Web',
-      en: 'Reactive UI framework for the web',
-    },
-  },
-  {
-    name: 'Paraglide',
-    url: 'https://inlang.com/m/gerre34r/library-inlang-paraglideJs',
-    desc: {
-      nl: 'Lichtgewicht i18n bibliotheek voor JS',
-      de: 'Leichtgewichtige i18n-Bibliothek für JS',
-      en: 'Lightweight i18n library for JS',
-    },
-  },
-  {
-    name: 'mdsvex',
-    url: 'https://mdsvex.com',
-    desc: {
-      nl: 'Markdown preprocessor voor Svelte',
-      de: 'Markdown-Präprozessor für Svelte',
-      en: 'Markdown preprocessor for Svelte',
-    },
-  },
-  {
-    name: 'Vite',
-    url: 'https://vitejs.dev',
-    desc: {
-      nl: 'Snelle frontend build tool',
-      de: 'Schnelles Frontend-Build-Tool',
-      en: 'Fast frontend build tool',
-    },
-  },
-  {
-    name: 'TypeScript',
-    url: 'https://www.typescriptlang.org',
-    desc: {
-      nl: 'Getypeerde superset van JavaScript',
-      de: 'Typisierte Obermenge von JavaScript',
-      en: 'Typed superset of JavaScript',
-    },
-  },
-];
 
 export const IMAGES: ImageCredit[] = [
   {
@@ -515,10 +452,6 @@ export const IMAGES: ImageCredit[] = [
     sourceUrl: 'https://voorvoet.nl',
   },
 ];
-
-export function getPackages(): PythonPackage[] {
-  return PYTHON_PACKAGES;
-}
 
 export function getImageCredits(): ImageCredit[] {
   return IMAGES;

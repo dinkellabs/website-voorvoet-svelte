@@ -274,8 +274,6 @@
   "credits_hero_title": "Credits",
   "credits_hero_subtitle": "Mit Dank an alle Mitwirkenden",
   "credits_hero_img_alt": "Credits Hero Banner",
-  "credits_packages_title": "Verwendete Software",
-  "credits_packages_desc_label": "Beschreibung",
   "credits_images_title": "Bilder",
   "credits_col_afbeelding": "Bild",
   "credits_col_auteur": "Autor",
@@ -304,6 +302,6 @@
   "order_pricing_workshoes": "Zusätzliches Paar für Arbeitsschuhe: {price} pro Paar.",
   "order_pricing_link": "Sehen Sie sich alle Tarife in unserer Preisliste an.",
   "credits_page_title": "Credits",
-  "credits_page_intro": "Websites bauen ist Teamarbeit, auch wenn man alleine am Laptop sitzt. Hier ein Dankeschön an alle Tools, Bilder und Menschen, die diese Website möglich gemacht haben.",
+  "credits_page_intro": "Websites bauen ist Teamarbeit, auch wenn man alleine am Laptop sitzt. Hier ein Dankeschön an alle Bilder und Menschen, die diese Website möglich gemacht haben.",
   "credits_version_label": "Website-Version {version}"
 }
