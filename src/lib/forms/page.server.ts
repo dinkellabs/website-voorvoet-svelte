@@ -1,14 +1,14 @@
 import type { Action, ServerLoadEvent } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { SITE_URL } from '$app/env/private';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 as zod } from 'sveltekit-superforms/adapters';
-import { langFromParams, routeFor, type PageKey } from '$lib/i18n/route-map.js';
-import { PAGE_TITLES } from '$lib/i18n/page-meta.js';
-import { assertLangForSlug } from '$lib/forms/assert-lang.js';
-import { buildMeta } from '$lib/server/seo/meta.js';
-import { buildAlternates } from '$lib/server/seo/alternates.js';
-import { getOrderPairPricing } from '$lib/data/reimbursements.server.js';
-import { podiatristLD, breadcrumbListLD } from '$lib/seo/structured-data.js';
+import { langFromParams, routeFor, type PageKey } from '#lib/i18n/route-map.js';
+import { PAGE_TITLES } from '#lib/i18n/page-meta.js';
+import { assertLangForSlug } from '#lib/forms/assert-lang.js';
+import { buildMeta } from '#lib/server/seo/meta.js';
+import { buildAlternates } from '#lib/server/seo/alternates.js';
+import { getOrderPairPricing } from '#lib/data/reimbursements.server.js';
+import { podiatristLD, breadcrumbListLD } from '#lib/seo/structured-data.js';
 
 interface FormPageOptions {
   pageKey: PageKey;
@@ -26,7 +26,7 @@ export function makeFormLoad({ pageKey, slug, schema }: FormPageOptions) {
     const lang = langFromParams(params);
     const form = await superValidate(zod(schema));
 
-    const siteUrl = (env.SITE_URL ?? 'https://voorvoet.nl').replace(/\/$/, '');
+    const siteUrl = (SITE_URL ?? 'https://voorvoet.nl').replace(/\/$/, '');
 
     const base = {
       form,

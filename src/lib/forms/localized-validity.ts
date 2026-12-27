@@ -1,5 +1,5 @@
 /**
- * Svelte action: override the browser's English HTML5 validation tooltips
+ * Svelte attachment: override the browser's English HTML5 validation tooltips
  * ("Please fill out this field", "Please include an '@' in the email address")
  * with locale-aware messages compiled by Paraglide.
  *
@@ -10,13 +10,13 @@
  * Usage in a Svelte 5 component:
  *
  *   <input
- *     use:localizedValidity={{
+ *     {@attach localizedValidity({
  *       valueMissing: m.validation_required(),
  *       typeMismatch: m.validation_email_invalid(),
- *     }}
+ *     })}
  *   />
  *
- * Pass the strings already translated — the action stays i18n-library-agnostic.
+ * Pass the strings already translated — the attachment stays i18n-library-agnostic.
  */
 
 type ValidatableElement = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -30,35 +30,30 @@ export interface LocalizedValidityMessages {
   patternMismatch?: string;
 }
 
-export function localizedValidity(node: ValidatableElement, messages: LocalizedValidityMessages) {
-  let current: LocalizedValidityMessages = messages;
+export function localizedValidity(messages: LocalizedValidityMessages) {
+  return (node: ValidatableElement) => {
+    const applyValidity = () => {
+      if (node.validity.valueMissing && messages.valueMissing) {
+        node.setCustomValidity(messages.valueMissing);
+      } else if (node.validity.typeMismatch && messages.typeMismatch) {
+        node.setCustomValidity(messages.typeMismatch);
+      } else if (node.validity.patternMismatch && messages.patternMismatch) {
+        node.setCustomValidity(messages.patternMismatch);
+      } else {
+        node.setCustomValidity('');
+      }
+    };
 
-  const applyValidity = () => {
-    if (node.validity.valueMissing && current.valueMissing) {
-      node.setCustomValidity(current.valueMissing);
-    } else if (node.validity.typeMismatch && current.typeMismatch) {
-      node.setCustomValidity(current.typeMismatch);
-    } else if (node.validity.patternMismatch && current.patternMismatch) {
-      node.setCustomValidity(current.patternMismatch);
-    } else {
-      node.setCustomValidity('');
-    }
-  };
+    // Clear on input so the browser re-evaluates against the schema, then
+    // re-apply on the next `invalid` event if the field is still bad.
+    const onInput = () => node.setCustomValidity('');
 
-  // Clear on input so the browser re-evaluates against the schema, then
-  // re-apply on the next `invalid` event if the field is still bad.
-  const onInput = () => node.setCustomValidity('');
+    node.addEventListener('invalid', applyValidity);
+    node.addEventListener('input', onInput);
 
-  node.addEventListener('invalid', applyValidity);
-  node.addEventListener('input', onInput);
-
-  return {
-    update(next: LocalizedValidityMessages) {
-      current = next;
-    },
-    destroy() {
+    return () => {
       node.removeEventListener('invalid', applyValidity);
       node.removeEventListener('input', onInput);
-    },
+    };
   };
 }

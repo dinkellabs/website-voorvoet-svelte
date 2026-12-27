@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Lang, PageKey } from '$lib/i18n/route-map.js';
+  import type { Lang, PageKey } from '#lib/i18n/route-map.js';
   import LanguageSwitcher from './LanguageSwitcher.svelte';
 
   interface NavItem {

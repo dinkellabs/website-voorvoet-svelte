@@ -9,6 +9,7 @@ thumbnail_alt: "A good shoe helps keep feet healthy."
 tags: ["foot complaints", "walking", "sports", "new year resolutions", "prevention"]
 category: "Health and prevention"
 ---
+
 The fresh start of the new year often brings the urge to make positive changes, and for many this means setting good resolutions. Perhaps sports, more exercise or simply enjoying a relaxing walk are high on your list. And it's so much better if that's possible without foot complaints!
 
 The definition of 'comfortable walking' differs from person to person. Some experience pure walking pleasure when they have 10 km or more on the clock or can go into the mountains, while others are very satisfied with the ability to do their own shopping independently or take a short walk for some fresh air.

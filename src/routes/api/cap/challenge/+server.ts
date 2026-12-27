@@ -1,8 +1,8 @@
-import { json, error } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { generateChallenge } from 'capjs-core';
 import type { RequestHandler } from './$types';
-import { isCapEnabled, getCapSecret } from '$lib/server/cap.js';
-import { withRequestId } from '$lib/server/logger.js';
+import { isCapEnabled, getCapSecret } from '#lib/server/cap.js';
+import { withRequestId } from '#lib/server/logger.js';
 
 export const POST: RequestHandler = async ({ locals }) => {
   if (!isCapEnabled()) {
@@ -13,7 +13,7 @@ export const POST: RequestHandler = async ({ locals }) => {
 
   try {
     const challenge = await generateChallenge(getCapSecret());
-    return json(challenge);
+    return Response.json(challenge);
   } catch (err) {
     log.error({ err }, 'cap challenge generation failed');
     error(500, 'failed to generate challenge');

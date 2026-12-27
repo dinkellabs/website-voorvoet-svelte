@@ -9,7 +9,9 @@ thumbnail_alt: "De podotherapeut Kim Bakhuis die een podotherapeutische zool con
 tags: ["podotherapie", "podoloog", "voetzorg", "opleiding", "Enschede"]
 category: "Opleiding en vakgebied"
 ---
+
 # Het verschil tussen een podotherapeut en een podoloog?
+
 Het kan iedereen gebeuren: opeens heb je zere voeten. Soms zo erg dat je er haast niet meer op kan staan of lopen. Al snel gaan we op zoek naar en oplossing en gaan we op zoek bij Google. Maar wat type je nou in? Podoloog Enschede of Podotherapeut Enschede? Vaak worden de termen podotherapeut en podoloog door elkaar gebruikt. Wat is nu het verschil? Hoewel allebei de vakgebieden zich richten op klachten aan de onderste extremiteit (lees: lage rug en daaronder), bestaat er een zeker een verschil tussen deze beroepsgroepen.
 
 Podotherapie is een beroep dat wettelijk erkend en beschermd wordt door de [Wet BIG, artikel 34](https://www.bigregister.nl/registratie/nederlands-diploma-registreren/wet--en-regelgeving). Een podotherapeut heeft verplicht een vierjarige HBO-opleiding Podotherapie ("Bachelor's Degree") met succes afgerond. Deze uitgebreide opleiding geeft diepgaande kennis van de anatomie, fysiologie en pathologie van de voet, als ook onderzoeks- en behandelingsvaardigheden op het gebied van podotherapie. Na het behalen van deze HBO-bachelorgraad wordt een podotherapeut officieel als paramedicus erkend. Meestal is een podotherapeut geregistreerd bij de Nederlandse Vereniging van Podotherapeuten en opgenomen in het onafhankelijke Kwaliteitsregister Paramedici. De titel "podotherapeut" is wettelijk beschermd.

@@ -1,6 +1,6 @@
 # VoorVoet Website — SvelteKit
 
-Multilingual podiatry practice website (voorvoet.nl) built with SvelteKit 2 + Svelte 5.
+Multilingual podiatry practice website (voorvoet.nl) built with SvelteKit 3 + Svelte 5.
 
 **Get productive in 10 minutes:**
 
@@ -10,11 +10,29 @@ cp .env.example .env  # fill in SMTP + Cap values (defaults work for local dev)
 pnpm dev              # http://localhost:5173
 ```
 
+## Screenshots
+
+| Home                                    | Information                                           |
+| --------------------------------------- | ----------------------------------------------------- |
+| ![Home page](docs/screenshots/home.jpg) | ![Information page](docs/screenshots/information.jpg) |
+
+| Reimbursements per insurer                                             | Price list                                        |
+| ---------------------------------------------------------------------- | ------------------------------------------------- |
+| ![Searchable reimbursement table](docs/screenshots/reimbursements.jpg) | ![Price list table](docs/screenshots/pricing.jpg) |
+
+| Order insoles                                                 | Contact                                       |
+| ------------------------------------------------------------- | --------------------------------------------- |
+| ![Order form for insoles](docs/screenshots/order-insoles.jpg) | ![Contact page](docs/screenshots/contact.jpg) |
+
+| Blog                                        | Home on mobile                                                                      |
+| ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| ![Blog overview](docs/screenshots/blog.jpg) | <img src="docs/screenshots/home-mobile.jpg" alt="Home page on a phone" width="280"> |
+
 ## Stack
 
 | Layer     | Technology                                      |
 | --------- | ----------------------------------------------- |
-| Framework | SvelteKit 2 + Svelte 5 (runes)                  |
+| Framework | SvelteKit 3 + Svelte 5 (runes)                  |
 | Adapter   | `@sveltejs/adapter-node`                        |
 | i18n      | Paraglide.js (nl, de, en — nl default)          |
 | Blog      | mdsvex (Markdown in `src/content/blog/{lang}/`) |
@@ -82,9 +100,76 @@ src/
 messages/               Paraglide i18n message files (nl.json, de.json, en.json)
 project.inlang/         inlang project settings
 docs/                   DEPLOY, RUNBOOK, MIGRATION, CONTRIBUTING guides
+reimbursements-scraper/ Scraper for the yearly insurer reimbursements
+brand/                 Logo files from the design studio
+price-list/             Excel price list and its conversion to CSV
 docker-compose.yml      App service (expects an upstream reverse proxy)
 Dockerfile              Multi-stage Node.js build
 ```
+
+## Data and Content
+
+There is no database. Everything the site shows is a file in this repo, compiled in at build time, so a change only goes live with a new deploy.
+
+| What                                 | Where                                                            | Changes         |
+| ------------------------------------ | ---------------------------------------------------------------- | --------------- |
+| Insurer reimbursements               | `src/lib/data/reimbursements_<year>.json`                        | Yearly          |
+| Price list                           | `src/lib/data/pricing_<year>.csv`                                | Yearly          |
+| Page texts                           | `messages/{nl,de,en}.json`                                       | When needed     |
+| Blog posts                           | `src/content/blog/{nl,de,en}/*.md`                               | Per post        |
+| Blog images                          | `static/images/page_blog/<post file name>/`                      | Per post        |
+| Terms and privacy policy             | `src/content/legal/{nl,de,en}/*.md`, PDFs in `static/documents/` | When needed     |
+| Logo originals                       | `brand/logo/`                                                    | On a redesign   |
+| Image and software credits           | `src/lib/data/credits.ts`                                        | With new images |
+| Address and phone for search engines | `src/lib/seo/structured-data.ts`                                 | When needed     |
+| Settings and secrets                 | `.env`, described in `.env.example`                              | Per environment |
+
+### Insurer reimbursements
+
+Shown on the reimbursements page. The source is the yearly overview of the [NVvP](https://www.podotherapie.nl), the Dutch association of podiatrists. The file is an array of objects with three text fields, all in Dutch:
+
+| Field         | Description                                                            | Example                                          |
+| ------------- | ---------------------------------------------------------------------- | ------------------------------------------------ |
+| `verzekeraar` | Insurer                                                                | `Aevitae`                                        |
+| `pakket`      | Supplementary package, or `-` if the text applies to the whole insurer | `Leef! 2`                                        |
+| `vergoeding`  | What is reimbursed, as free text                                       | `€ 70,- (inclusief steunzolen) per kalenderjaar` |
+
+The first object holds the column titles and is skipped by the site. Each combination of `verzekeraar` and `pakket` must be unique.
+
+### Price list
+
+Shown on the reimbursements page; the order page takes its two extra-pair prices from it. The file is a CSV with one treatment per line:
+
+```csv
+Behandeling,Prijs
+Consult,€ 46.50
+```
+
+- The price uses a decimal point and no thousands separator. The site formats it as `€ 46,50`.
+- These two names are looked up literally by the order page and must not change without updating `src/lib/data/reimbursements.server.ts`:
+  - `Podotherapeutische zolen extra paar (binnen 3 mnd na 1e paar)`
+  - `Podotherapeutische zolen extra paar werk (binnen 3 mnd na 1e paar)`
+
+### Yearly update
+
+Both scripts need [uv](https://docs.astral.sh/uv/). Example for 2027:
+
+1. Scrape the reimbursements and review the changes it prints ([details](reimbursements-scraper/README.md)):
+
+   ```fish
+   uv run reimbursements-scraper/scrape_reimbursements.py 2027 --compare 2026
+   ```
+
+2. Create the Excel price list, have the practice fill it in, and convert it once it is back in `price-list/` ([details](price-list/README.md)):
+
+   ```fish
+   uv run price-list/price_list.py create 2027
+   uv run price-list/price_list.py export 2027
+   ```
+
+3. Set `DEFAULT_REIMBURSEMENTS_FILE` and `DEFAULT_PRICING_FILE` in `src/lib/data/reimbursements.server.ts` to the new files.
+4. Check that `REIMBURSEMENTS_DATA_FILE` and `PRICING_DATA_FILE` are empty or up to date in every `.env`, including production. They override the defaults.
+5. Deploy. The new year is visible as soon as the deploy is done, whatever the date.
 
 ## Lighthouse
 
@@ -103,11 +188,11 @@ Use this command before a deploy when you want a fresh snapshot, or after shippi
 
 `VERSION` in the repo root is the single source of truth for the app version.
 
-- It is read at build time in `svelte.config.js` and exposed to all client and server code as `version` from `$app/environment` (SvelteKit's `kit.version.name`).
+- It is read at build time in `vite.config.ts` and exposed to all client and server code as `version` from `$app/env` (SvelteKit's `version.name`).
 - `package.json`'s `version` field must match. Edit `VERSION`, then run `pnpm version:sync` to update `package.json`. CI runs `pnpm version:check` and fails if the two drift.
 
 ```ts
-import { version } from '$app/environment';
+import { version } from '$app/env';
 // version === content of VERSION file
 ```
 
@@ -146,4 +231,4 @@ docker compose up --build
 
 Source code in this repository is licensed under the [Apache License 2.0](LICENSE).
 
-Content under `static/images/`, `static/documents/`, `src/content/`, and the practice-specific copy in `messages/` is owned by VoorVoet and is **not** covered by the Apache License — see [NOTICE](NOTICE) for the full carve-out.
+Content under `static/images/`, `brand/`, `docs/screenshots/`, `static/documents/`, `src/content/`, and the practice-specific copy in `messages/` is owned by VoorVoet and is **not** covered by the Apache License — see [NOTICE](NOTICE) for the full carve-out.

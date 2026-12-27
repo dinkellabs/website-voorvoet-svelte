@@ -1,14 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({
-  env: {},
-}));
+vi.mock('$app/env/private', async () => (await import('../test-utils/mock-env.js')).mockEnv());
 
-vi.mock('$env/dynamic/public', () => ({
-  env: {},
-}));
+vi.mock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
   dev: false,
   building: false,
 }));
@@ -19,11 +15,11 @@ vi.mock('pino', () => {
   return { default: vi.fn(() => logger) };
 });
 
-vi.mock('$lib/server/umami.js', () => ({
+vi.mock('#lib/server/umami.js', () => ({
   trackEvent: vi.fn().mockResolvedValue(undefined),
 }));
 
-vi.mock('$lib/server/logger.js', () => ({
+vi.mock('#lib/server/logger.js', () => ({
   withRequestId: vi.fn(() => ({
     info: vi.fn(),
     debug: vi.fn(),

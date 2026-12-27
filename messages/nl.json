@@ -274,8 +274,6 @@
   "credits_hero_title": "Credits",
   "credits_hero_subtitle": "Met dank aan alle bijdragers",
   "credits_hero_img_alt": "Credits hero banner",
-  "credits_packages_title": "Gebruikte software",
-  "credits_packages_desc_label": "Omschrijving",
   "credits_images_title": "Afbeeldingen",
   "credits_col_afbeelding": "Afbeelding",
   "credits_col_auteur": "Auteur",
@@ -304,6 +302,6 @@
   "order_pricing_workshoes": "Extra paar voor werkschoenen: {price} per paar.",
   "order_pricing_link": "Kijk voor alle tarieven op onze tarievenlijst.",
   "credits_page_title": "Credits",
-  "credits_page_intro": "Websites bouwen is teamwork, ook al zit je alleen achter je laptop. Hier een bedankje aan alle tools, afbeeldingen en mensen die deze website mogelijk hebben gemaakt.",
+  "credits_page_intro": "Websites bouwen is teamwork, ook al zit je alleen achter je laptop. Hier een bedankje aan alle afbeeldingen en mensen die deze website mogelijk hebben gemaakt.",
   "credits_version_label": "Websiteversie {version}"
 }

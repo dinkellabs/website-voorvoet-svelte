@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$lib/server/logger.js', () => ({
+vi.mock('#lib/server/logger.js', () => ({
   default: { info: vi.fn(), warn: vi.fn(), debug: vi.fn(), error: vi.fn() },
   withRequestId: vi.fn(() => ({
     info: vi.fn(),

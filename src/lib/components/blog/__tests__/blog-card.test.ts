@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { BlogPost } from '$lib/blog/types.js';
+import type { BlogPost } from '#lib/blog/types.js';
 
 const samplePost: BlogPost = {
   slug: 'podotherapeut-of-podoloog',

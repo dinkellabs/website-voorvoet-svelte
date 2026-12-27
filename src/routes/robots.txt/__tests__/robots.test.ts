@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
-vi.mock('$env/dynamic/private', () => ({
-  env: { SITE_URL: 'https://voorvoet.nl' },
-}));
+vi.mock('$app/env/public', async () => (await import('../../../test-utils/mock-env.js')).mockEnv());
+vi.mock('$app/env/private', async () =>
+  (await import('../../../test-utils/mock-env.js')).mockEnv({ SITE_URL: 'https://voorvoet.nl' }),
+);
 
 import { GET } from '../+server.js';
 
@@ -49,12 +49,16 @@ describe('GET /robots.txt — indexing allowed (default)', () => {
 
 describe('GET /robots.txt — indexing disallowed', () => {
   it('sets Disallow: / when PUBLIC_DISALLOW_INDEXING=true', async () => {
-    vi.doMock('$env/dynamic/public', () => ({
-      env: { PUBLIC_DISALLOW_INDEXING: 'true' },
-    }));
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { SITE_URL: 'https://voorvoet.nl' },
-    }));
+    vi.doMock('$app/env/public', async () =>
+      (await import('../../../test-utils/mock-env.js')).mockEnv({
+        PUBLIC_DISALLOW_INDEXING: 'true',
+      }),
+    );
+    vi.doMock('$app/env/private', async () =>
+      (await import('../../../test-utils/mock-env.js')).mockEnv({
+        SITE_URL: 'https://voorvoet.nl',
+      }),
+    );
 
     const { GET: DisallowGET } = await import('../+server.js');
     const response = await DisallowGET({ request: makeRequest() } as Parameters<typeof GET>[0]);

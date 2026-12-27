@@ -9,7 +9,9 @@ thumbnail_alt: "Die Podotherapeutin Kim Bakhuis, die eine podotherapeutische Ein
 tags: ["Podotherapie", "Podologe", "Fußpflege", "Ausbildung", "Enschede"]
 category: "Ausbildung und Fachgebiet"
 ---
+
 # Was ist der Unterschied zwischen einem Podotherapeuten und einem Podologen?
+
 Es kann jedem passieren: plötzlich haben Sie schmerzende Füße. Manchmal so schlimm, dass Sie kaum noch stehen oder laufen können. Schnell suchen wir nach einer Lösung und googeln. Aber was geben Sie ein? Podologe Enschede oder Podotherapeut Enschede? Oft werden die Begriffe Podotherapeut und Podologe verwechselt. Was ist nun der Unterschied? Obwohl sich beide Fachgebiete auf Beschwerden der unteren Extremität (d.h.: unterer Rücken und darunter) konzentrieren, gibt es einen deutlichen Unterschied zwischen diesen Berufsgruppen.
 
 Podotherapie ist ein Beruf, der gesetzlich durch das [Wet BIG, artikel 34](https://www.bigregister.nl/registratie/nederlands-diploma-registreren/wet--en-regelgeving) anerkannt und geschützt wird. Ein Podotherapeut hat obligatorisch eine vierjährige HBO-Ausbildung in Podotherapie ("Bachelor's Degree") erfolgreich abgeschlossen. Diese umfassende Ausbildung vermittelt fundiertes Wissen über Anatomie, Physiologie und Pathologie des Fußes sowie Untersuchungs- und Behandlungsfertigkeiten im Bereich der Podotherapie. Nach Erlangung dieses HBO-Bachelor-Abschlusses wird ein Podotherapeut offiziell als Paramediziner anerkannt. Normalerweise ist ein Podotherapeut bei der Nederlandse Vereniging van Podotherapeuten registriert und im unabhängigen Kwaliteitsregister Paramedici aufgenommen. Der Titel "Podotherapeut" ist gesetzlich geschützt.

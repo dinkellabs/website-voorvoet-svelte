@@ -1,9 +1,9 @@
-import { json, error } from '@sveltejs/kit';
+import { error } from '@sveltejs/kit';
 import { validateChallenge } from 'capjs-core';
 import type { RequestHandler } from './$types';
-import { isCapEnabled, getCapSecret } from '$lib/server/cap.js';
-import { consumeNonce, storeToken } from '$lib/server/cap-store.js';
-import { withRequestId } from '$lib/server/logger.js';
+import { isCapEnabled, getCapSecret } from '#lib/server/cap.js';
+import { consumeNonce, storeToken } from '#lib/server/cap-store.js';
+import { withRequestId } from '#lib/server/logger.js';
 
 export const POST: RequestHandler = async ({ request, locals }) => {
   if (!isCapEnabled()) {
@@ -31,9 +31,9 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 
   if (result.success) {
     storeToken(result.tokenKey!, result.expires);
-    return json({ success: true, token: result.token, expires: result.expires });
+    return Response.json({ success: true, token: result.token, expires: result.expires });
   }
 
   log.info({ reason: result.reason }, 'cap redeem rejected');
-  return json({ success: false, reason: result.reason }, { status: 400 });
+  return Response.json({ success: false, reason: result.reason }, { status: 400 });
 };

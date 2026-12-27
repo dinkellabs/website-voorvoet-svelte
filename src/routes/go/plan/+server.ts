@@ -1,7 +1,7 @@
 import { redirect } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
-import { routeFor } from '$lib/i18n/route-map.js';
-import { trackEvent } from '$lib/server/umami.js';
+import { LINK_PLAN_PORTAL, UMAMI_API_URL } from '$app/env/private';
+import { routeFor } from '#lib/i18n/route-map.js';
+import { trackEvent } from '#lib/server/umami.js';
 import type { RequestHandler } from './$types.js';
 
 /**
@@ -13,13 +13,13 @@ import type { RequestHandler } from './$types.js';
  * var is missing.
  */
 export const GET: RequestHandler = (event) => {
-  const planPortalUrl = env.LINK_PLAN_PORTAL;
+  const planPortalUrl = LINK_PLAN_PORTAL;
   const langParam = event.url.searchParams.get('lang');
   const lang: 'nl' | 'de' | 'en' = langParam === 'de' || langParam === 'en' ? langParam : 'nl';
 
   const target = planPortalUrl || `${event.url.origin}${routeFor('contact', lang)}`;
 
-  if (env.UMAMI_API_URL) {
+  if (UMAMI_API_URL) {
     const referrer = event.request.headers.get('referer') ?? undefined;
     let referrerHost = '';
     if (referrer) {
@@ -42,5 +42,5 @@ export const GET: RequestHandler = (event) => {
     }).catch(() => {});
   }
 
-  redirect(302, target);
+  redirect(302, target, { external: true });
 };

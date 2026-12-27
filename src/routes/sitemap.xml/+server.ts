@@ -1,7 +1,7 @@
 import type { RequestHandler } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
-import { ROUTE_MAP } from '$lib/i18n/route-map.js';
-import type { PageKey, Lang } from '$lib/i18n/route-map.js';
+import { SITE_URL } from '$app/env/private';
+import { ROUTE_MAP } from '#lib/i18n/route-map.js';
+import type { PageKey, Lang } from '#lib/i18n/route-map.js';
 
 const LANGS: Lang[] = ['nl', 'de', 'en'];
 
@@ -64,7 +64,7 @@ function isoDate(input: string | Date): string {
 }
 
 export const GET: RequestHandler = async () => {
-  const siteUrl = (env.SITE_URL ?? 'https://voorvoet.nl').replace(/\/$/, '');
+  const siteUrl = (SITE_URL ?? 'https://voorvoet.nl').replace(/\/$/, '');
 
   // Static pages get no <lastmod>: stamping them with "today" on every crawl
   // tells Google everything changed constantly, so it ignores lastmod entirely
@@ -87,7 +87,7 @@ export const GET: RequestHandler = async () => {
   let blogUrls: string[] = [];
 
   try {
-    const blogLoader = await import('$lib/blog/loader');
+    const blogLoader = await import('#lib/blog/loader.ts');
     const { getPostsByLang, getTranslations } = blogLoader;
 
     const nlPosts = getPostsByLang('nl');

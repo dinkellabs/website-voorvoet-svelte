@@ -1,17 +1,17 @@
 <script lang="ts">
   import type { PageData } from './$types.js';
-  import BlogCard from '$lib/components/blog/BlogCard.svelte';
-  import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import Section from '$lib/components/Section.svelte';
-  import Container from '$lib/components/Container.svelte';
-  import Title from '$lib/components/Title.svelte';
-  import Button from '$lib/components/Button.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  import BlogCard from '#lib/components/blog/BlogCard.svelte';
+  import HeroBanner from '#lib/components/HeroBanner.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import Container from '#lib/components/Container.svelte';
+  import Title from '#lib/components/Title.svelte';
+  import Button from '#lib/components/Button.svelte';
+  import * as m from '#lib/paraglide/messages.js';
   import {
     blog_previous_page,
     blog_next_page,
     blog_starter_intro,
-  } from '$lib/paraglide/messages.js';
+  } from '#lib/paraglide/messages.js';
 
   interface Props {
     data: PageData;

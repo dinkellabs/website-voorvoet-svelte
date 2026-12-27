@@ -1,8 +1,8 @@
 <script lang="ts">
-  import ResponsiveImage from '$lib/components/ResponsiveImage.svelte';
-  import { blog_read_more, blog_published_on } from '$lib/paraglide/messages.js';
-  import { env } from '$env/dynamic/public';
-  import type { BlogPost } from '$lib/blog/types.js';
+  import ResponsiveImage from '#lib/components/ResponsiveImage.svelte';
+  import { blog_read_more, blog_published_on } from '#lib/paraglide/messages.js';
+  import { PUBLIC_BLOG_SHOW_PUBLICATION_DATE } from '$app/env/public';
+  import type { BlogPost } from '#lib/blog/types.js';
 
   interface Props {
     post: BlogPost;
@@ -22,7 +22,7 @@
     class: extraClass = '',
   }: Props = $props();
 
-  const showDate = $derived(env.PUBLIC_BLOG_SHOW_PUBLICATION_DATE === 'true');
+  const showDate = $derived(PUBLIC_BLOG_SHOW_PUBLICATION_DATE === 'true');
 
   function thumbnailPath(storyDir: string, filename: string): string {
     return `/images/page_blog/${storyDir}/${filename}`;
@@ -53,8 +53,8 @@
 </script>
 
 {#if isHorizontal}
-  <article class="blog-card-h {extraClass}" class:blog-card-h--flip={isFlipped}>
-    <a {href} class="blog-card-h__link" aria-label={post.title}>
+  <article class={['blog-card-h', extraClass, { 'blog-card-h--flip': isFlipped }]}>
+    <a {href} class="blog-card-h__link">
       <div class="blog-card-h__thumbnail">
         <ResponsiveImage
           srcFallback={imgSrc}
@@ -77,7 +77,7 @@
   </article>
 {:else}
   <article class="blog-card {extraClass}">
-    <a {href} class="blog-card__link" aria-label={post.title}>
+    <a {href} class="blog-card__link">
       <div class="blog-card__thumbnail">
         <ResponsiveImage
           srcFallback={imgSrc}

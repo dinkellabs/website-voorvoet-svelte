@@ -1,17 +1,18 @@
 <script lang="ts">
   import type { PageData } from './$types.js';
-  import Section from '$lib/components/Section.svelte';
-  import Container from '$lib/components/Container.svelte';
-  import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import Title from '$lib/components/Title.svelte';
-  import Button from '$lib/components/Button.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import Container from '#lib/components/Container.svelte';
+  import HeroBanner from '#lib/components/HeroBanner.svelte';
+  import Title from '#lib/components/Title.svelte';
+  import Button from '#lib/components/Button.svelte';
   import {
     blog_back_to_blog,
     blog_published_on,
     blog_by_author,
     blog_hero_img_alt,
-  } from '$lib/paraglide/messages.js';
-  import { env } from '$env/dynamic/public';
+  } from '#lib/paraglide/messages.js';
+
+  import { PUBLIC_BLOG_SHOW_AUTHOR, PUBLIC_BLOG_SHOW_PUBLICATION_DATE } from '$app/env/public';
 
   interface Props {
     data: PageData;
@@ -19,8 +20,8 @@
 
   let { data }: Props = $props();
 
-  const showAuthor = $derived(env.PUBLIC_BLOG_SHOW_AUTHOR === 'true');
-  const showDate = $derived(env.PUBLIC_BLOG_SHOW_PUBLICATION_DATE === 'true');
+  const showAuthor = $derived(PUBLIC_BLOG_SHOW_AUTHOR === 'true');
+  const showDate = $derived(PUBLIC_BLOG_SHOW_PUBLICATION_DATE === 'true');
 
   function formatDate(dateStr: string): string {
     try {

@@ -1,4 +1,4 @@
-import type { Lang } from '$lib/i18n/route-map.js';
+import type { Lang } from '#lib/i18n/route-map.js';
 
 export type BlogPostMeta = {
   title: string;
@@ -29,7 +29,7 @@ export function organizationLD(): Record<string, unknown> {
     '@type': 'Organization',
     name: 'VoorVoet',
     url: 'https://voorvoet.nl',
-    logo: 'https://voorvoet.nl/images/shared/podotherapeut_enschede_voorvoet_praktijk_voor_podotherapie_logo.svg',
+    logo: 'https://voorvoet.nl/images/shared/voorvoet_praktijk_voor_podotherapie_logo.svg',
     telephone: PHONE,
     address: {
       '@type': 'PostalAddress',
@@ -58,7 +58,7 @@ export function podiatristLD(): Record<string, unknown> {
     '@type': 'MedicalBusiness',
     name: 'VoorVoet - Praktijk voor Podotherapie',
     url: 'https://voorvoet.nl',
-    logo: 'https://voorvoet.nl/images/shared/podotherapeut_enschede_voorvoet_praktijk_voor_podotherapie_logo.svg',
+    logo: 'https://voorvoet.nl/images/shared/voorvoet_praktijk_voor_podotherapie_logo.svg',
     image: 'https://voorvoet.nl/images/page_home/page-preview-podotherapie-enschede-16x9.jpg',
     description:
       'VoorVoet is een praktijk voor podotherapie in Enschede. Professionele behandeling van voetklachten, steunzolen op maat en podotherapie.',

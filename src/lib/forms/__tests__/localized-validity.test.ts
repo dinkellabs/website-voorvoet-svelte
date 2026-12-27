@@ -11,7 +11,7 @@ function makeInput(attrs: Partial<HTMLInputElement> = {}): HTMLInputElement {
 describe('localizedValidity', () => {
   it('sets the custom valueMissing message when an empty required field is checked', () => {
     const input = makeInput({ required: true });
-    localizedValidity(input, { valueMissing: 'Dit veld is verplicht' });
+    localizedValidity({ valueMissing: 'Dit veld is verplicht' })(input);
 
     // Touch the input by triggering checkValidity — the browser fires the
     // `invalid` event synchronously when the field is empty + required.
@@ -21,10 +21,10 @@ describe('localizedValidity', () => {
 
   it('sets the custom typeMismatch message for an invalid email', () => {
     const input = makeInput({ type: 'email', value: 'not-an-email' });
-    localizedValidity(input, {
+    localizedValidity({
       valueMissing: 'Verplicht',
       typeMismatch: 'Vul een geldig e-mailadres in',
-    });
+    })(input);
 
     input.checkValidity();
     expect(input.validationMessage).toBe('Vul een geldig e-mailadres in');
@@ -32,7 +32,7 @@ describe('localizedValidity', () => {
 
   it('clears the custom message once the user starts typing again', () => {
     const input = makeInput({ required: true });
-    localizedValidity(input, { valueMissing: 'Verplicht' });
+    localizedValidity({ valueMissing: 'Verplicht' })(input);
 
     input.checkValidity();
     expect(input.validationMessage).toBe('Verplicht');
@@ -44,12 +44,12 @@ describe('localizedValidity', () => {
 
   it('returns to default browser behaviour after destroy()', () => {
     const input = makeInput({ required: true });
-    const action = localizedValidity(input, { valueMissing: 'Custom NL' });
+    const detach = localizedValidity({ valueMissing: 'Custom NL' })(input);
 
     input.checkValidity();
     expect(input.validationMessage).toBe('Custom NL');
 
-    action.destroy();
+    detach();
     // Clear stale custom validity from the first check before re-evaluating.
     input.setCustomValidity('');
     input.checkValidity();

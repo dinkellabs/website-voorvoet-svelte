@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { routeFor } from '$lib/i18n/route-map.js';
-import type { PageKey, Lang } from '$lib/i18n/route-map.js';
+import { routeFor } from '#lib/i18n/route-map.js';
+import type { PageKey, Lang } from '#lib/i18n/route-map.js';
 
 describe('LanguageSwitcher — uses routeFor', () => {
   const pageKeys: PageKey[] = [

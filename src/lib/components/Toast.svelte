@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { toast } from '$lib/stores/toast.svelte.js';
+  import { toast } from '#lib/stores/toast.svelte.js';
 
   interface Props {
     class?: string;

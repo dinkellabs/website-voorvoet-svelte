@@ -203,6 +203,12 @@ docker compose up -d
 
 The healthcheck (`/health` endpoint) must pass before the new container is considered ready. The old container is stopped after the new one passes — adapter-node respects `SIGTERM` for a graceful shutdown within the 35s `stop_grace_period`.
 
+### Memory
+
+The container is limited to 256 MB (`mem_limit`), and the image starts Node with a 128 MB heap. The app keeps about 20 MB alive; measured use is roughly 35 MB on quiet traffic and 135 MB with 200 simultaneous connections. Compare with `docker stats` on the server. If you change `mem_limit`, set `NODE_OPTIONS=--max-old-space-size=<MB>` in the same compose file, at about half the limit.
+
+`docker-compose.yml` checks health with `wget`, which images up to 0.4.9 do not contain. When rolling back to one of those, restore the older `docker-compose.yml` as well.
+
 ## Rollback by Tag
 
 The publish workflow tags the GHCR image with the `VERSION` file contents at each release. To roll back, edit `docker-compose.yml` (or your override) to pin the previous tag:

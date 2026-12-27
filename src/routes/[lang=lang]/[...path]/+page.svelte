@@ -1,13 +1,13 @@
 <script lang="ts">
   import type { PageData } from './$types.js';
-  import type { Lang, PageKey } from '$lib/i18n/route-map.js';
-  import type { ReimbursementRow, PricingRow } from '$lib/data/reimbursements-types.js';
-  import type { LegalDocument } from '$lib/legal/loader.js';
-  import InformationPage from '$lib/pages/information/Page.svelte';
-  import ReimbursementsPage from '$lib/pages/reimbursements/Page.svelte';
-  import CreditsPage from '$lib/pages/credits/Page.svelte';
-  import PrivacyPolicyPage from '$lib/pages/privacy_policy/Page.svelte';
-  import TermsConditionsPage from '$lib/pages/terms_conditions/Page.svelte';
+  import type { Lang, PageKey } from '#lib/i18n/route-map.js';
+  import type { ReimbursementRow, PricingRow } from '#lib/data/reimbursements-types.js';
+  import type { LegalDocument } from '#lib/legal/loader.js';
+  import InformationPage from '#lib/pages/information/Page.svelte';
+  import ReimbursementsPage from '#lib/pages/reimbursements/Page.svelte';
+  import CreditsPage from '#lib/pages/credits/Page.svelte';
+  import PrivacyPolicyPage from '#lib/pages/privacy_policy/Page.svelte';
+  import TermsConditionsPage from '#lib/pages/terms_conditions/Page.svelte';
 
   type CatchAllData = PageData & {
     pageKey: PageKey;

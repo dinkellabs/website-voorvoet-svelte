@@ -1,17 +1,18 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { fromAction } from 'svelte/attachments';
   import { superForm } from 'sveltekit-superforms';
   import { zod4Client as zodClient } from 'sveltekit-superforms/adapters';
   import type { SuperValidated } from 'sveltekit-superforms';
-  import { env } from '$env/dynamic/public';
-  import { orderSchema, INSOLE_TYPES } from '$lib/forms/order-schema.js';
-  import type { OrderFormData } from '$lib/forms/order-schema.js';
-  import type { FormFailureData } from '$lib/forms/action-results.js';
-  import { capWidgetI18nProps } from '$lib/forms/cap-widget-i18n.js';
-  import { translateFirstError } from '$lib/forms/error-messages.js';
-  import { localizedValidity } from '$lib/forms/localized-validity.js';
-  import { toast } from '$lib/stores/toast.svelte.js';
-  import * as m from '$lib/paraglide/messages.js';
+  import { PUBLIC_CAP_API_ENDPOINT, PUBLIC_CAP_ENABLED } from '$app/env/public';
+  import { orderSchema, INSOLE_TYPES } from '#lib/forms/order-schema.js';
+  import type { OrderFormData } from '#lib/forms/order-schema.js';
+  import type { FormFailureData } from '#lib/forms/action-results.js';
+  import { capWidgetI18nProps } from '#lib/forms/cap-widget-i18n.js';
+  import { translateFirstError } from '#lib/forms/error-messages.js';
+  import { localizedValidity } from '#lib/forms/localized-validity.js';
+  import { toast } from '#lib/stores/toast.svelte.js';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     data: SuperValidated<OrderFormData>;
@@ -46,8 +47,8 @@
     },
   });
 
-  const apiEndpoint = env.PUBLIC_CAP_API_ENDPOINT ?? '';
-  const capEnabled = (env.PUBLIC_CAP_ENABLED ?? '').toLowerCase() === 'true';
+  const apiEndpoint = PUBLIC_CAP_API_ENDPOINT ?? '';
+  const capEnabled = (PUBLIC_CAP_ENABLED ?? '').toLowerCase() === 'true';
   // Render the widget only when the server is configured to enforce Cap.
   // On dev (PUBLIC_CAP_ENABLED=false), rendering a widget that points at a
   // server with CAP_ENABLED=false would 404 /api/cap/challenge and trap the
@@ -62,7 +63,7 @@
 
   onMount(() => {
     if (!capWidget || !showCapWidget) return;
-    void import('$lib/cap-widget-loader.js').then((m) => m.loadCapWidget());
+    void import('#lib/cap-widget-loader.js').then((m) => m.loadCapWidget());
     const onSolve = (e: Event) => {
       const detail = (e as CustomEvent<{ token: string }>).detail;
       $form.capToken = detail.token;
@@ -92,7 +93,7 @@
   const showErrorSummary = $derived(submitAttempted && $allErrors.length > 0);
 </script>
 
-<form method="POST" use:enhance class="order-form">
+<form method="POST" {@attach fromAction(enhance)} class="order-form">
   <div class="form-row">
     <div class="form-group">
       <label for="first_name">{m.form_first_name_label()} <span class="required">*</span></label>
@@ -104,7 +105,7 @@
         placeholder={m.form_first_name_placeholder()}
         bind:value={$form.first_name}
         aria-invalid={!!$errors.first_name}
-        use:localizedValidity={{ valueMissing: m.validation_required() }}
+        {@attach localizedValidity({ valueMissing: m.validation_required() })}
       />
       {#if $errors.first_name}
         <p class="form-error">{translateFirstError($errors.first_name)}</p>
@@ -121,7 +122,7 @@
         placeholder={m.form_last_name_placeholder()}
         bind:value={$form.last_name}
         aria-invalid={!!$errors.last_name}
-        use:localizedValidity={{ valueMissing: m.validation_required() }}
+        {@attach localizedValidity({ valueMissing: m.validation_required() })}
       />
       {#if $errors.last_name}
         <p class="form-error">{translateFirstError($errors.last_name)}</p>
@@ -140,10 +141,10 @@
       bind:value={$form.email}
       aria-invalid={!!$errors.email}
       title={m.form_email_tooltip_order()}
-      use:localizedValidity={{
+      {@attach localizedValidity({
         valueMissing: m.validation_required(),
         typeMismatch: m.validation_email_invalid(),
-      }}
+      })}
     />
     {#if $errors.email}
       <p class="form-error">{translateFirstError($errors.email)}</p>
@@ -162,7 +163,7 @@
         bind:value={$form.birth_date}
         aria-invalid={!!$errors.birth_date}
         title={m.form_birth_date_tooltip()}
-        use:localizedValidity={{ valueMissing: m.validation_required() }}
+        {@attach localizedValidity({ valueMissing: m.validation_required() })}
       />
       {#if $errors.birth_date}
         <p class="form-error">{translateFirstError($errors.birth_date)}</p>
@@ -217,8 +218,7 @@
       bind:value={$form.notes}
       aria-invalid={!!$errors.notes}
       rows={4}
-      maxlength={1000}
-    ></textarea>
+      maxlength={1000}></textarea>
     {#if $errors.notes}
       <p class="form-error">{translateFirstError($errors.notes)}</p>
     {/if}

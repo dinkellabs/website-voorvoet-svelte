@@ -116,8 +116,8 @@ frontmatter schema defined in §7.
 **SvelteKit does**: Blog posts use mdsvex. The frontmatter schema (title, slug,
 summary, author, date, thumbnail, thumbnail_alt, tags, category) is unchanged.
 The file layout (`src/content/blog/{lang}/{NNN}_{slug}.md`) is unchanged.
-The custom `!button[Label](url)` syntax is implemented as an mdsvex remark
-plugin instead of an Astro remark plugin.
+The custom `!button[Label](url)` syntax is converted in the blog post's
+`+page.server.ts` instead of by an Astro remark plugin.
 
 ---
 
@@ -238,7 +238,7 @@ reads and serves them.
 
 **SvelteKit does**: Data files are read directly in `+page.server.ts` load
 functions. The env vars are still supported to allow switching between
-`*_2025` and `*_2026` versions.
+the yearly versions (`reimbursements_2025`–`2027`, `pricing_2025`–`2026`).
 
 ---
 

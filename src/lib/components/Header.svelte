@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Lang, PageKey } from '$lib/i18n/route-map.js';
-  import { routeFor } from '$lib/i18n/route-map.js';
-  import * as m from '$lib/paraglide/messages.js';
+  import type { Lang, PageKey } from '#lib/i18n/route-map.js';
+  import { routeFor } from '#lib/i18n/route-map.js';
+  import * as m from '#lib/paraglide/messages.js';
   import Container from './Container.svelte';
   import LanguageSwitcher from './LanguageSwitcher.svelte';
   import MobileNav from './MobileNav.svelte';
@@ -46,11 +46,11 @@
     <div class="header-inner">
       <a href={homeHref} class="logo-link">
         <img
-          src="/images/shared/podotherapeut_enschede_voorvoet_praktijk_voor_podotherapie_logo.svg"
+          src="/images/shared/voorvoet_praktijk_voor_podotherapie_logo.svg"
           alt={m.nav_logo_alt()}
           class="logo"
           width="300"
-          height="60"
+          height="79"
         />
       </a>
 
@@ -109,6 +109,7 @@
   .logo-link {
     display: flex;
     flex-shrink: 0;
+    padding-block: 7px;
   }
 
   .logo {
@@ -120,6 +121,12 @@
   @media (min-width: 768px) {
     .logo {
       width: clamp(200px, calc(200px + (100vw - 768px) * 1.22), 300px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .logo-link {
+      padding-block: 11px;
     }
   }
 

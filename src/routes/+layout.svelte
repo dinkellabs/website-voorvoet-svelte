@@ -1,9 +1,9 @@
 <script lang="ts">
   import '../app.css';
   import { page } from '$app/state';
-  import Header from '$lib/components/Header.svelte';
-  import Footer from '$lib/components/Footer.svelte';
-  import Toast from '$lib/components/Toast.svelte';
+  import Header from '#lib/components/Header.svelte';
+  import Footer from '#lib/components/Footer.svelte';
+  import Toast from '#lib/components/Toast.svelte';
   import type { LayoutData } from './$types.js';
 
   type Props = {

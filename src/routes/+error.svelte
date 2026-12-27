@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages.js';
-  import Title from '$lib/components/Title.svelte';
-  import Button from '$lib/components/Button.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import Title from '#lib/components/Title.svelte';
+  import Button from '#lib/components/Button.svelte';
 
   const lang = $derived.by(() => {
     const candidate = page.params.lang;

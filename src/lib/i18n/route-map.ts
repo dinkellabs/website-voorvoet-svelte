@@ -89,7 +89,7 @@ export const LANGS: readonly Lang[] = ["nl", "de", "en"];
 /**
  * Narrows the route params `lang` (typed `string | undefined`) to `Lang`.
  *
- * The `[lang=lang]` param matcher (`src/params/lang.ts`) guarantees the
+ * The `[lang=lang]` param matcher (`src/params.ts`) guarantees the
  * runtime value is one of `nl | de | en` before this function is called;
  * the throw exists to surface a routing misconfiguration rather than to
  * handle untrusted input.

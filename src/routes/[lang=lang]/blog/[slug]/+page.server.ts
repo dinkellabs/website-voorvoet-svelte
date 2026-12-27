@@ -1,11 +1,11 @@
 import { error } from '@sveltejs/kit';
 import { render } from 'svelte/server';
 import type { PageServerLoad } from './$types.js';
-import type { Lang } from '$lib/i18n/route-map.js';
-import { getPostBySlug, getTranslations } from '$lib/blog/loader.js';
-import { langFromParams, routeFor } from '$lib/i18n/route-map.js';
-import { LOCALE_MAP } from '$lib/i18n/locale-map.js';
-import { blogPostingLD, breadcrumbListLD } from '$lib/seo/structured-data.js';
+import type { Lang } from '#lib/i18n/route-map.js';
+import { getPostBySlug, getTranslations } from '#lib/blog/loader.js';
+import { langFromParams, routeFor } from '#lib/i18n/route-map.js';
+import { LOCALE_MAP } from '#lib/i18n/locale-map.js';
+import { blogPostingLD, breadcrumbListLD } from '#lib/seo/structured-data.js';
 import type { Component } from 'svelte';
 
 type MdModule = {

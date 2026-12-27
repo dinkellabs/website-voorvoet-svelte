@@ -1,4 +1,4 @@
-import { setLocale, assertIsLocale } from '$lib/paraglide/runtime.js';
+import { setLocale, assertIsLocale } from '#lib/paraglide/runtime.js';
 import type { LayoutLoad } from './$types.js';
 
 export const load: LayoutLoad = ({ data }) => {

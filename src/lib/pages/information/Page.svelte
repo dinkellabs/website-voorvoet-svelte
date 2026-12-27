@@ -1,13 +1,13 @@
 <script lang="ts">
-  import type { Lang } from '$lib/i18n/route-map.js';
-  import { routeFor } from '$lib/i18n/route-map.js';
-  import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import Section from '$lib/components/Section.svelte';
-  import Container from '$lib/components/Container.svelte';
-  import Button from '$lib/components/Button.svelte';
-  import Title from '$lib/components/Title.svelte';
-  import ImageTextSection from '$lib/components/sections/ImageTextSection.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  import type { Lang } from '#lib/i18n/route-map.js';
+  import { routeFor } from '#lib/i18n/route-map.js';
+  import HeroBanner from '#lib/components/HeroBanner.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import Container from '#lib/components/Container.svelte';
+  import Button from '#lib/components/Button.svelte';
+  import Title from '#lib/components/Title.svelte';
+  import ImageTextSection from '#lib/components/sections/ImageTextSection.svelte';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     data: { lang: Lang };
@@ -283,8 +283,8 @@
 
     <div class="risk-levels">
       {#each riskLevels as rl (rl.level)}
-        {@const cStart = RISK_COLORS[rl.level]?.start ?? '#4ade80'}
-        {@const cEnd = RISK_COLORS[rl.level]?.end ?? '#22c55e'}
+        {const cStart = $derived(RISK_COLORS[rl.level]?.start ?? '#4ade80')}
+        {const cEnd = $derived(RISK_COLORS[rl.level]?.end ?? '#22c55e')}
         <div class="risk-level-card">
           <div class="risk-level-card__badge-wrap">
             <svg
@@ -307,16 +307,20 @@
                 font-size="60"
                 font-weight="bold"
                 fill="white"
-                text-anchor="middle">{rl.level}</text
+                text-anchor="middle"
               >
+                {rl.level}
+              </text>
               <text
                 x="100"
                 y="140"
                 font-family="Arial, sans-serif"
                 font-size="18"
                 fill="white"
-                text-anchor="middle">{rl.risk}</text
+                text-anchor="middle"
               >
+                {rl.risk}
+              </text>
             </svg>
           </div>
           <div class="risk-level-card__body">

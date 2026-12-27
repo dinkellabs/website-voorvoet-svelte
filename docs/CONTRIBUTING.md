@@ -4,8 +4,8 @@
 
 | Tool | Version | Install |
 |------|---------|---------|
-| Node.js | 22 (LTS) | via `nvm` or `fnm`; `.nvmrc` is present |
-| pnpm | 10 | `corepack enable && corepack prepare pnpm@latest --activate` |
+| Node.js | 26 (LTS) | via `nvm` or `fnm`; `.nvmrc` is present |
+| pnpm | 10 | `npm install --global pnpm@10` |
 | pre-commit | latest | `pip install pre-commit` or `brew install pre-commit` |
 
 ## Setup
@@ -137,8 +137,9 @@ When opening a PR, include:
 
 1. Add to `.env.example` with a safe default or placeholder.
 2. Document in `docs/DEPLOY.md` under the env-var table.
-3. Use `$env/dynamic/private` for server-only secrets and `$env/dynamic/public` for client-visible values.
-4. Never import `$env/dynamic/private` from a file that is also imported in client-side code.
+3. Declare it in `src/env.ts`; SvelteKit only exposes variables listed there.
+4. Import server-only secrets from `$app/env/private` and client-visible values from `$app/env/public`.
+5. Never import `$app/env/private` from a file that is also imported in client-side code.
 
 ## Code Style
 

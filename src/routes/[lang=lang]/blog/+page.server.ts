@@ -1,10 +1,10 @@
 import { redirect } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { SITE_URL } from '$app/env/private';
 import type { PageServerLoad } from './$types.js';
-import { langFromParams, routeFor } from '$lib/i18n/route-map.js';
-import { getPostsByLang } from '$lib/blog/loader.js';
-import { buildMeta } from '$lib/server/seo/meta.js';
-import { buildAlternates } from '$lib/server/seo/alternates.js';
+import { langFromParams, routeFor } from '#lib/i18n/route-map.js';
+import { getPostsByLang } from '#lib/blog/loader.js';
+import { buildMeta } from '#lib/server/seo/meta.js';
+import { buildAlternates } from '#lib/server/seo/alternates.js';
 
 const POSTS_PER_PAGE = 6;
 
@@ -27,7 +27,7 @@ export const load: PageServerLoad = ({ params, url }) => {
   const pagePosts = posts.slice(start, start + POSTS_PER_PAGE);
 
   const blogBase = routeFor('blog', lang);
-  const siteUrl = env.SITE_URL ?? 'https://voorvoet.nl';
+  const siteUrl = SITE_URL ?? 'https://voorvoet.nl';
   const canonical = `${siteUrl}${blogBase}${safePage > 1 ? `?page=${safePage}` : ''}`;
 
   // Use buildMeta to inherit og:image (blog preview), og:locale, twitter

@@ -1,47 +1,38 @@
-# Stage 1: Builder
-# node:22.23.4-slim pinned by digest for reproducible builds (Renovate/Dependabot can bump on a schedule).
-# Do not go below 22.23.4: it is the first 22.x whose bundled CA store distrusts the compromised eMudhra intermediates (Oct 2026).
-FROM node:22.23.4-slim@sha256:5991875dfb80938dd8a6ba3fe3e96fd04929e70792762b3319d8caadbbe229bc AS builder
-
+# node:26.15.1-alpine pinned by digest for reproducible builds (Renovate/Dependabot can bump on a schedule).
+# Do not go below 26.12.1: it is the first 26.x whose bundled CA store distrusts the compromised eMudhra intermediates (Oct 2026).
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
 WORKDIR /app
 
-# Enable corepack for pnpm
-RUN corepack enable
+# Stage 1: Builder
+FROM base AS builder
 
 # Copy package manifests first for better layer caching
 COPY package.json pnpm-lock.yaml ./
 COPY project.inlang ./project.inlang/
 COPY messages ./messages/
 
-# Install all dependencies (including devDependencies for build)
+# Node 26 images no longer ship corepack: install the pnpm version pinned in package.json
+RUN npm install --global "$(node -p "require('./package.json').packageManager")"
 RUN pnpm install --frozen-lockfile
 
 # Copy the rest of the source
 COPY . .
 
-# Build the app
 RUN pnpm build
 
-# Prune devDependencies after build (--config.confirmModulesPurge=false for non-TTY)
-RUN pnpm prune --prod --config.confirmModulesPurge=false
-
-# Strip devDependencies declarations from the manifest that ships to runtime —
-# avoids advertising our dev supply-chain surface in the production image.
-RUN node -e "const p=require('./package.json'); delete p.devDependencies; require('fs').writeFileSync('./package.json', JSON.stringify(p, null, 2));"
+# Ship only what `node build` needs from the manifest. The build has no
+# external imports: every package is a devDependency, so adapter-node bundles it.
+RUN node -e "const { name, version, type } = require('./package.json'); require('fs').writeFileSync('./runtime-package.json', JSON.stringify({ name, version, type }, null, 2));"
 
 # Stage 2: Runtime
-FROM node:22.23.4-slim@sha256:5991875dfb80938dd8a6ba3fe3e96fd04929e70792762b3319d8caadbbe229bc AS runtime
-
-WORKDIR /app
+FROM base AS runtime
 
 # Create non-root user
-RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 sveltekit
+RUN addgroup -S -g 1001 nodejs && \
+    adduser -S -u 1001 -G nodejs sveltekit
 
-# Copy built output and production deps
 COPY --from=builder --chown=sveltekit:nodejs /app/build ./build
-COPY --from=builder --chown=sveltekit:nodejs /app/node_modules ./node_modules
-COPY --from=builder --chown=sveltekit:nodejs /app/package.json ./package.json
+COPY --from=builder --chown=sveltekit:nodejs /app/runtime-package.json ./package.json
 
 USER sveltekit
 
@@ -51,7 +42,14 @@ ENV NODE_ENV=production \
     PORT=3000 \
     HOST=0.0.0.0
 
+# busybox wget instead of `node -e fetch()`, which starts a second ~70 MB
+# Node process on every check.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD node -e "fetch('http://localhost:3000/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"
+  CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/health"]
 
-CMD ["node", "build"]
+# The app keeps ~20 MB alive; without limits Node lets garbage pile up to
+# several hundred MB before collecting it. NODE_OPTIONS is a default: a compose
+# file sets its own heap size to match its `mem_limit`.
+ENV NODE_OPTIONS=--max-old-space-size=128
+
+CMD ["node", "--max-semi-space-size=2", "build"]

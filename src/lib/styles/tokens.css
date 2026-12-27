@@ -141,7 +141,7 @@
   /* ----------------------------------------------------------
      Layout — Fixed
      ---------------------------------------------------------- */
-  --header-height: 68px;           /* Logo ~66px (narrow viewport) + 1px border; synced with Header.svelte */
+  --header-height: 68px;           /* Logo ~52px + 2x 7px padding (narrow viewport); synced with Header.svelte */
   --max-width: 1200px;             /* Layout.max_width */
   --card-max-width: 350px;         /* Layout.card_max_width */
   --card-min-width: 280px;         /* Layout.card_min_width */
@@ -241,7 +241,7 @@
     --font-size-h6: 1.375rem;
     --spacing-hero-cta-padding: 2rem;
     --spacing-form-padding: 2.5rem;
-    /* At lg+ the logo reaches 300px wide (100px tall); header = 101px.
+    /* At lg+ the logo reaches 300px wide (79px tall) plus 2x 11px padding.
        Section padding reduced to 6rem to compensate for taller header. */
     --header-height: 101px;
     --spacing-section-vertical: 6rem;

@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { Lang } from '$lib/i18n/route-map.js';
-  import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import Section from '$lib/components/Section.svelte';
-  import Container from '$lib/components/Container.svelte';
-  import Title from '$lib/components/Title.svelte';
-  import Chevron from '$lib/components/icons/Chevron.svelte';
-  import * as m from '$lib/paraglide/messages.js';
-  import type { ReimbursementRow, PricingRow } from '$lib/data/reimbursements-types.js';
+  import type { Lang } from '#lib/i18n/route-map.js';
+  import HeroBanner from '#lib/components/HeroBanner.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import Container from '#lib/components/Container.svelte';
+  import Title from '#lib/components/Title.svelte';
+  import Chevron from '#lib/components/icons/Chevron.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import type { ReimbursementRow, PricingRow } from '#lib/data/reimbursements-types.js';
 
   interface Props {
     data: { lang: Lang; reimbursements: ReimbursementRow[]; pricing: PricingRow[] };
@@ -151,7 +151,7 @@
           <thead>
             <tr>
               {#each [{ key: 'verzekeraar', label: m.reimb_col_insurer() }, { key: 'pakket', label: m.reimb_col_package() }, { key: 'vergoeding', label: m.reimb_col_reimbursement() }] as col (col.key)}
-                {@const active = sortColumn === col.key}
+                {const active = $derived(sortColumn === col.key)}
                 <th
                   aria-sort={active
                     ? sortDirection === 'asc'
@@ -163,9 +163,9 @@
                     type="button"
                     class="reimb-table__sort"
                     onclick={() => handleSort(col.key as SortColumn)}
-                    aria-label={active && sortDirection === 'asc'
+                    aria-label="{col.label}: {active && sortDirection === 'asc'
                       ? m.reimb_sort_desc()
-                      : m.reimb_sort_asc()}
+                      : m.reimb_sort_asc()}"
                   >
                     <span>{col.label}</span>
                     <span class="reimb-table__chevrons" aria-hidden="true">
@@ -227,8 +227,10 @@
                 <span class="reimb-pagination__ellipsis" aria-hidden="true">…</span>
               {:else}
                 <button
-                  class="reimb-pagination__btn"
-                  class:reimb-pagination__btn--active={item === currentPage}
+                  class={[
+                    'reimb-pagination__btn',
+                    { 'reimb-pagination__btn--active': item === currentPage },
+                  ]}
                   onclick={() => goToPage(item)}
                   aria-label="Pagina {item}"
                   aria-current={item === currentPage ? 'page' : undefined}

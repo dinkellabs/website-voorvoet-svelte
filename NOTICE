@@ -27,6 +27,12 @@ NOT licensed for reuse, redistribution, or derivative works:
                             anatomical illustrations. Copyright VoorVoet
                             and the respective photographers.
 
+  brand/**                  Logo files. Copyright VoorVoet.
+
+  docs/screenshots/**       Screenshots showing the content listed here.
+                            Copyright VoorVoet and the respective
+                            photographers.
+
   static/documents/**       Algemene voorwaarden and privacy beleid PDFs.
                             Copyright VoorVoet.
 
