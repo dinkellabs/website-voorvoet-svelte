@@ -80,8 +80,7 @@
     <span class="lang-switcher__flag-wrap" aria-hidden="true">
       <span class="lang-switcher__flag">{currentMeta.flag}</span>
       <svg
-        class="lang-switcher__chevron"
-        class:lang-switcher__chevron--open={open}
+        class={['lang-switcher__chevron', { 'lang-switcher__chevron--open': open }]}
         width="12"
         height="12"
         viewBox="0 0 12 12"
@@ -111,8 +110,10 @@
         -->
         <a
           href={lang.href}
-          class="lang-switcher__option"
-          class:lang-switcher__option--active={lang.code === currentLang}
+          class={[
+            'lang-switcher__option',
+            { 'lang-switcher__option--active': lang.code === currentLang },
+          ]}
           role="menuitem"
           data-sveltekit-reload
           onclick={() => (open = false)}

@@ -283,8 +283,8 @@
 
     <div class="risk-levels">
       {#each riskLevels as rl (rl.level)}
-        {@const cStart = RISK_COLORS[rl.level]?.start ?? '#4ade80'}
-        {@const cEnd = RISK_COLORS[rl.level]?.end ?? '#22c55e'}
+        {const cStart = $derived(RISK_COLORS[rl.level]?.start ?? '#4ade80')}
+        {const cEnd = $derived(RISK_COLORS[rl.level]?.end ?? '#22c55e')}
         <div class="risk-level-card">
           <div class="risk-level-card__badge-wrap">
             <svg

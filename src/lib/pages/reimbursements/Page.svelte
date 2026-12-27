@@ -151,7 +151,7 @@
           <thead>
             <tr>
               {#each [{ key: 'verzekeraar', label: m.reimb_col_insurer() }, { key: 'pakket', label: m.reimb_col_package() }, { key: 'vergoeding', label: m.reimb_col_reimbursement() }] as col (col.key)}
-                {@const active = sortColumn === col.key}
+                {const active = $derived(sortColumn === col.key)}
                 <th
                   aria-sort={active
                     ? sortDirection === 'asc'
@@ -227,8 +227,10 @@
                 <span class="reimb-pagination__ellipsis" aria-hidden="true">…</span>
               {:else}
                 <button
-                  class="reimb-pagination__btn"
-                  class:reimb-pagination__btn--active={item === currentPage}
+                  class={[
+                    'reimb-pagination__btn',
+                    { 'reimb-pagination__btn--active': item === currentPage },
+                  ]}
                   onclick={() => goToPage(item)}
                   aria-label="Pagina {item}"
                   aria-current={item === currentPage ? 'page' : undefined}

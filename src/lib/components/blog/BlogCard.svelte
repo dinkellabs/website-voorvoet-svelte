@@ -53,7 +53,7 @@
 </script>
 
 {#if isHorizontal}
-  <article class="blog-card-h {extraClass}" class:blog-card-h--flip={isFlipped}>
+  <article class={['blog-card-h', extraClass, { 'blog-card-h--flip': isFlipped }]}>
     <a {href} class="blog-card-h__link">
       <div class="blog-card-h__thumbnail">
         <ResponsiveImage

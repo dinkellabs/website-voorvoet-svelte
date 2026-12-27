@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { fromAction } from 'svelte/attachments';
   import { superForm } from 'sveltekit-superforms';
   import { zod4Client as zodClient } from 'sveltekit-superforms/adapters';
   import type { SuperValidated } from 'sveltekit-superforms';
@@ -84,7 +85,7 @@
   });
 </script>
 
-<form method="POST" use:enhance class="contact-form">
+<form method="POST" {@attach fromAction(enhance)} class="contact-form">
   <div class="form-row">
     <div class="form-group">
       <label for="name">{m.form_first_name_label()} <span class="required">*</span></label>
@@ -96,7 +97,7 @@
         bind:value={$form.name}
         aria-invalid={!!$errors.name}
         required
-        use:localizedValidity={{ valueMissing: m.validation_required() }}
+        {@attach localizedValidity({ valueMissing: m.validation_required() })}
       />
       {#if $errors.name}
         <p class="form-error">{translateFirstError($errors.name)}</p>
@@ -113,7 +114,7 @@
         bind:value={$form.last_name}
         aria-invalid={!!$errors.last_name}
         required
-        use:localizedValidity={{ valueMissing: m.validation_required() }}
+        {@attach localizedValidity({ valueMissing: m.validation_required() })}
       />
       {#if $errors.last_name}
         <p class="form-error">{translateFirstError($errors.last_name)}</p>
@@ -145,10 +146,10 @@
         aria-invalid={!!$errors.phone}
         title={m.form_phone_tooltip()}
         required
-        use:localizedValidity={{
+        {@attach localizedValidity({
           valueMissing: m.validation_required(),
           patternMismatch: m.validation_phone_invalid(),
-        }}
+        })}
       />
       {#if $errors.phone}
         <p class="form-error">{translateFirstError($errors.phone)}</p>
@@ -166,10 +167,10 @@
         aria-invalid={!!$errors.email}
         title={m.form_email_tooltip()}
         required
-        use:localizedValidity={{
+        {@attach localizedValidity({
           valueMissing: m.validation_required(),
           typeMismatch: m.validation_email_invalid(),
-        }}
+        })}
       />
       {#if $errors.email}
         <p class="form-error">{translateFirstError($errors.email)}</p>
@@ -209,7 +210,7 @@
       rows={5}
       maxlength={2000}
       required
-      use:localizedValidity={{ valueMissing: m.validation_required() }}></textarea>
+      {@attach localizedValidity({ valueMissing: m.validation_required() })}></textarea>
     {#if $errors.description}
       <p class="form-error">{translateFirstError($errors.description)}</p>
     {/if}

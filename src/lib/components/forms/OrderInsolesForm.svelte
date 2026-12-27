@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { fromAction } from 'svelte/attachments';
   import { superForm } from 'sveltekit-superforms';
   import { zod4Client as zodClient } from 'sveltekit-superforms/adapters';
   import type { SuperValidated } from 'sveltekit-superforms';
@@ -92,7 +93,7 @@
   const showErrorSummary = $derived(submitAttempted && $allErrors.length > 0);
 </script>
 
-<form method="POST" use:enhance class="order-form">
+<form method="POST" {@attach fromAction(enhance)} class="order-form">
   <div class="form-row">
     <div class="form-group">
       <label for="first_name">{m.form_first_name_label()} <span class="required">*</span></label>
@@ -104,7 +105,7 @@
         placeholder={m.form_first_name_placeholder()}
         bind:value={$form.first_name}
         aria-invalid={!!$errors.first_name}
-        use:localizedValidity={{ valueMissing: m.validation_required() }}
+        {@attach localizedValidity({ valueMissing: m.validation_required() })}
       />
       {#if $errors.first_name}
         <p class="form-error">{translateFirstError($errors.first_name)}</p>
@@ -121,7 +122,7 @@
         placeholder={m.form_last_name_placeholder()}
         bind:value={$form.last_name}
         aria-invalid={!!$errors.last_name}
-        use:localizedValidity={{ valueMissing: m.validation_required() }}
+        {@attach localizedValidity({ valueMissing: m.validation_required() })}
       />
       {#if $errors.last_name}
         <p class="form-error">{translateFirstError($errors.last_name)}</p>
@@ -140,10 +141,10 @@
       bind:value={$form.email}
       aria-invalid={!!$errors.email}
       title={m.form_email_tooltip_order()}
-      use:localizedValidity={{
+      {@attach localizedValidity({
         valueMissing: m.validation_required(),
         typeMismatch: m.validation_email_invalid(),
-      }}
+      })}
     />
     {#if $errors.email}
       <p class="form-error">{translateFirstError($errors.email)}</p>
@@ -162,7 +163,7 @@
         bind:value={$form.birth_date}
         aria-invalid={!!$errors.birth_date}
         title={m.form_birth_date_tooltip()}
-        use:localizedValidity={{ valueMissing: m.validation_required() }}
+        {@attach localizedValidity({ valueMissing: m.validation_required() })}
       />
       {#if $errors.birth_date}
         <p class="form-error">{translateFirstError($errors.birth_date)}</p>
