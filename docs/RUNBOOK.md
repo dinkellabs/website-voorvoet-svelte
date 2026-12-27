@@ -135,12 +135,26 @@ category: "Category name"
 ---
 ```
 
+### Writing syntax
+
+mdsvex 1.x uses its own Markdown dialect. Most of it is ordinary Markdown, with these differences:
+
+| For | Write | Not |
+|-----|-------|-----|
+| Bold | `*bold*` | `**bold**` |
+| Italic | `_italic_` | `*italic*` |
+| Heading | `# Heading`, with an empty line before and after | underlined with `===` |
+| Em dash | `---` | `--` (now an en dash) |
+| Button | `!button[Label](url)` on its own line | |
+
+Convert a post written in ordinary Markdown with `npx @mdsvex/migrate --smartypants src/content/blog/{lang}/{file}.md`.
+
 ### Image requirements
 
-- Place all post images alongside the markdown file in `src/content/blog/{lang}/{slug}/`.
+- Place all post images in `static/images/page_blog/{filename}/`, where `{filename}` is the markdown file name without `.md`.
 - Thumbnail: 800×600 px minimum, AVIF + WebP + JPEG variants recommended.
 - All inline images must have descriptive `alt` text.
-- Image credits go in the post body, e.g. `*Photo: Photographer Name / Source*`.
+- Image credits go in the post body, e.g. `_Photo: Photographer Name / Source_`.
 
 ### Steps
 

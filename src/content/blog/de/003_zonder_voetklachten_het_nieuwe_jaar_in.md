@@ -9,6 +9,7 @@ thumbnail_alt: "Ein guter Schuh hilft beim Erhalt gesunder Füße."
 tags: ["Fußbeschwerden", "Wandern", "Sport", "gute Vorsätze", "Prävention"]
 category: "Gesundheit und Prävention"
 ---
+
 Der frische Beginn des neuen Jahres bringt oft den Drang mit sich, positive Veränderungen vorzunehmen, und für viele bedeutet dies das Setzen guter Vorsätze. Vielleicht stehen Sport, mehr Bewegung oder einfach das Genießen eines entspannten Spaziergangs hoch auf Ihrer Liste. Und es ist doch schön, wenn das ohne Fußbeschwerden möglich ist!
 
 Die Definition von "angenehm laufen" unterscheidet sich von Person zu Person. Einige erleben pures Wandervergnügen, wenn sie 10 km oder mehr auf dem Zähler haben oder in die Berge gehen können, während andere sehr zufrieden sind mit der Möglichkeit, selbstständig einkaufen zu gehen oder einen kurzen Spaziergang für frische Luft zu machen.

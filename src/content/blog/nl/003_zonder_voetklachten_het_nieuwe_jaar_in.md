@@ -9,6 +9,7 @@ thumbnail_alt: "Een goede schoen helpt bij het houden van gezonden voeten."
 tags: ["voetklachten", "wandelen", "sporten", "goede voornemens", "preventie"]
 category: "Gezondheid en preventie"
 ---
+
 Het frisse begin van het nieuwe jaar brengt vaak de drang met zich mee om positieve veranderingen aan te brengen, en voor velen betekent dit het stellen van goede voornemens. Misschien staan sporten, meer bewegen of simpelweg genieten van een ontspannen wandeling hoog op je lijst. En het is wel zo fijn als dat zonder voetklachten mogelijk is!
 
 De definitie van ‘lekker lopen’ verschilt van persoon tot persoon. Sommigen ervaren puur wandelplezier wanneer ze 10 km of meer op de teller hebben staan of de bergen in kunnen gaan, terwijl anderen erg tevreden zijn met de mogelijkheid om zelfstandig boodschappen te doen of een kort ommetje te maken voor een frisse neus.

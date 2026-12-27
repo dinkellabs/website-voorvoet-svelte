@@ -311,7 +311,7 @@ category: string
 
 ### Blog Content Features
 
-- Standard markdown (headings h1-h6, paragraphs, bold, italic, links)
+- Markdown (headings h1-h6, paragraphs, bold, italic, links); see `docs/RUNBOOK.md` for the mdsvex 1.x syntax
 - Images with automatic AVIF/WebP/JPG resolution
 - Custom `!button[Label](url)` syntax → renders as CTA button
 - Ordered and unordered lists

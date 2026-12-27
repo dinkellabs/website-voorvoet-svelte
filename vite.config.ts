@@ -1,25 +1,16 @@
 import adapter from '@sveltejs/adapter-node';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { mdsvex } from 'mdsvex';
+import { external_links } from '@mdsvex/plugin-external-links';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import remarkButton from './src/lib/blog/remark-button.js';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import { defineConfig } from 'vite';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const APP_VERSION = readFileSync(join(__dirname, 'VERSION'), 'utf8').trim();
-
-/** @type {import('mdsvex').MdsvexOptions} */
-const mdsvexOptions = {
-  extensions: ['.md', '.svx'],
-  layout: {
-    blog: join(__dirname, 'src/lib/blog/layouts/BlogPostLayout.svelte'),
-  },
-  remarkPlugins: [remarkButton],
-};
 
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
@@ -41,9 +32,19 @@ export default defineConfig({
       ],
     }),
 
+    mdsvex({
+      extensions: ['.md', '.svx'],
+      templates: { default: join(__dirname, 'src/lib/blog/layouts/BlogPostLayout.svelte') },
+      smart_punctuation: true,
+      // Post images live in static/images/page_blog/<post>/; the blog route
+      // rewrites their paths.
+      import_images: false,
+      plugins: [external_links({ rel: 'nofollow' })],
+    }),
+
     sveltekit({
       extensions: ['.svelte', '.md', '.svx'],
-      preprocess: [vitePreprocess(), mdsvex(mdsvexOptions)],
+      preprocess: [vitePreprocess()],
       adapter: adapter(),
       version: { name: APP_VERSION },
       // CSP. `mode: 'auto'` adds nonces in dev and SHA-256 hashes in
@@ -113,7 +114,6 @@ export default defineConfig({
         'src/**/*.d.ts',
         'src/app.d.ts',
         'src/lib/blog/types.ts',
-        'src/lib/blog/remark-button.d.ts',
       ],
       thresholds: {
         // Per-area thresholds reflect honest current coverage with a small
