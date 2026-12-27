@@ -163,9 +163,9 @@
                     type="button"
                     class="reimb-table__sort"
                     onclick={() => handleSort(col.key as SortColumn)}
-                    aria-label={active && sortDirection === 'asc'
+                    aria-label="{col.label}: {active && sortDirection === 'asc'
                       ? m.reimb_sort_desc()
-                      : m.reimb_sort_asc()}
+                      : m.reimb_sort_asc()}"
                   >
                     <span>{col.label}</span>
                     <span class="reimb-table__chevrons" aria-hidden="true">

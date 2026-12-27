@@ -6,13 +6,7 @@ import pixelmatch from 'pixelmatch';
 
 export type Lang = 'nl' | 'de' | 'en';
 export type PageKey =
-  | 'home'
-  | 'information'
-  | 'reimbursements'
-  | 'contact'
-  | 'order_insoles'
-  | 'blog'
-  | 'credits';
+  'home' | 'information' | 'reimbursements' | 'contact' | 'order_insoles' | 'blog' | 'credits';
 
 export type ViewportName = 'mobile' | 'tablet' | 'desktop';
 

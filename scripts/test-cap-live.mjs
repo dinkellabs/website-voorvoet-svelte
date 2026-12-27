@@ -179,6 +179,7 @@ function spawnAppServer() {
       E2E_DISABLE_RATE_LIMITER: 'true',
       CAP_ENABLED: 'true',
       CAP_SECRET,
+      PUBLIC_CAP_ENABLED: 'true',
       PUBLIC_CAP_API_ENDPOINT: '/api/cap/',
       SMTP_HOST: '127.0.0.1',
       SMTP_PORT: String(SMTP_PORT),
@@ -243,8 +244,8 @@ async function run() {
   await page.goto('/nl/contact', { waitUntil: 'load' });
   await page.waitForSelector('form.contact-form');
 
-  // Widget should be rendered because PUBLIC_CAP_API_ENDPOINT is set.
-  await page.waitForSelector('cap-widget', { state: 'attached' });
+  // Widget should be rendered because PUBLIC_CAP_ENABLED and PUBLIC_CAP_API_ENDPOINT are set.
+  await page.waitForSelector('cap-widget', { state: 'attached', timeout: 10_000 });
 
   // Confirm the WASM is being served from our origin (CSP-safe).
   const wasmResp = await page.request.get('/cap_wasm_bg.wasm');

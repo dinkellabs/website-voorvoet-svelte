@@ -54,7 +54,7 @@
 
 {#if isHorizontal}
   <article class="blog-card-h {extraClass}" class:blog-card-h--flip={isFlipped}>
-    <a {href} class="blog-card-h__link" aria-label={post.title}>
+    <a {href} class="blog-card-h__link">
       <div class="blog-card-h__thumbnail">
         <ResponsiveImage
           srcFallback={imgSrc}
@@ -77,7 +77,7 @@
   </article>
 {:else}
   <article class="blog-card {extraClass}">
-    <a {href} class="blog-card__link" aria-label={post.title}>
+    <a {href} class="blog-card__link">
       <div class="blog-card__thumbnail">
         <ResponsiveImage
           srcFallback={imgSrc}
