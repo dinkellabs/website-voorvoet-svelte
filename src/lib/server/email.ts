@@ -1,8 +1,17 @@
 import nodemailer, { type Transporter } from 'nodemailer';
-import { env } from '$env/dynamic/private';
-import type { ContactFormData } from '$lib/forms/contact-schema.js';
-import type { OrderFormData } from '$lib/forms/order-schema.js';
-import { withRequestId } from '$lib/server/logger.js';
+
+import {
+  SMTP_HOST,
+  SMTP_PORT,
+  SMTP_USERNAME,
+  SMTP_PASSWORD,
+  SMTP_FROM_EMAIL,
+  SMTP_TO_EMAIL,
+} from '$app/env/private';
+
+import type { ContactFormData } from '#lib/forms/contact-schema.js';
+import type { OrderFormData } from '#lib/forms/order-schema.js';
+import { withRequestId } from '#lib/server/logger.js';
 
 function sanitizeHeader(value: string): string {
   return value
@@ -51,14 +60,11 @@ let cachedTransport: Transporter | null = null;
 function getTransport(): Transporter {
   if (cachedTransport) return cachedTransport;
   cachedTransport = nodemailer.createTransport({
-    host: env.SMTP_HOST ?? 'smtp.protonmail.ch',
-    port: parseInt(env.SMTP_PORT ?? '587', 10),
+    host: SMTP_HOST ?? 'smtp.protonmail.ch',
+    port: parseInt(SMTP_PORT ?? '587', 10),
     secure: false,
     requireTLS: true,
-    auth: {
-      user: env.SMTP_USERNAME,
-      pass: env.SMTP_PASSWORD,
-    },
+    auth: { user: SMTP_USERNAME, pass: SMTP_PASSWORD },
     pool: true,
     maxConnections: 3,
     connectionTimeout: 10000,
@@ -95,8 +101,8 @@ function formatDutchDatetime(dt: Date): string {
 export async function sendContactEmail(data: ContactFormData, requestId?: string): Promise<void> {
   const log = withRequestId(requestId ?? 'no-request-id');
   const transport = getTransport();
-  const fromEmail = env.SMTP_FROM_EMAIL ?? '';
-  const toEmail = env.SMTP_TO_EMAIL ?? '';
+  const fromEmail = SMTP_FROM_EMAIL ?? '';
+  const toEmail = SMTP_TO_EMAIL ?? '';
   const safeReplyTo = singleAddressOrThrow(sanitizeHeader(data.email));
   const safeFirstName = sanitizeHeader(data.name);
   const safeLastName = sanitizeHeader(data.last_name);
@@ -148,8 +154,8 @@ ${data.description}`;
 export async function sendOrderEmail(data: OrderFormData, requestId?: string): Promise<void> {
   const log = withRequestId(requestId ?? 'no-request-id');
   const transport = getTransport();
-  const fromEmail = env.SMTP_FROM_EMAIL ?? '';
-  const toEmail = env.SMTP_TO_EMAIL ?? '';
+  const fromEmail = SMTP_FROM_EMAIL ?? '';
+  const toEmail = SMTP_TO_EMAIL ?? '';
   const safeReplyTo = singleAddressOrThrow(sanitizeHeader(data.email));
   const safeFirstName = sanitizeHeader(data.first_name);
   const safeLastName = sanitizeHeader(data.last_name);

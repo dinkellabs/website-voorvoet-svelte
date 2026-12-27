@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Lang } from '$lib/i18n/route-map.js';
-  import { routeFor } from '$lib/i18n/route-map.js';
+  import type { Lang } from '#lib/i18n/route-map.js';
+  import { routeFor } from '#lib/i18n/route-map.js';
   import { page } from '$app/state';
-  import * as m from '$lib/paraglide/messages.js';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     lang: Lang;

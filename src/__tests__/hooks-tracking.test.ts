@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
   dev: false,
   building: false,
 }));
@@ -11,7 +11,7 @@ vi.mock('pino', () => {
   return { default: vi.fn(() => logger) };
 });
 
-vi.mock('$lib/server/logger.js', () => ({
+vi.mock('#lib/server/logger.js', () => ({
   withRequestId: vi.fn(() => ({
     info: vi.fn(),
     debug: vi.fn(),
@@ -34,9 +34,11 @@ describe('hooks.server — lang transform and tracking', () => {
   });
 
   it('does not call trackEvent when UMAMI_API_URL is not set', async () => {
-    vi.doMock('$env/dynamic/private', () => ({ env: {} }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
-    vi.doMock('$lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv(),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+    vi.doMock('#lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
 
     const { handle } = await import('../hooks.server.js');
 
@@ -63,11 +65,13 @@ describe('hooks.server — lang transform and tracking', () => {
   });
 
   it('calls trackEvent for HTML responses when UMAMI_API_URL is set', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { UMAMI_API_URL: 'https://umami.example.com/api/send' },
-    }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
-    vi.doMock('$lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv({
+        UMAMI_API_URL: 'https://umami.example.com/api/send',
+      }),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+    vi.doMock('#lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
 
     const { handle } = await import('../hooks.server.js');
 
@@ -97,11 +101,13 @@ describe('hooks.server — lang transform and tracking', () => {
   });
 
   it('does not call trackEvent for non-HTML responses', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { UMAMI_API_URL: 'https://umami.example.com/api/send' },
-    }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
-    vi.doMock('$lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv({
+        UMAMI_API_URL: 'https://umami.example.com/api/send',
+      }),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+    vi.doMock('#lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
 
     const { handle } = await import('../hooks.server.js');
 
@@ -128,11 +134,13 @@ describe('hooks.server — lang transform and tracking', () => {
   });
 
   it('does not call trackEvent for skip-tracking prefixes', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { UMAMI_API_URL: 'https://umami.example.com/api/send' },
-    }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
-    vi.doMock('$lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv({
+        UMAMI_API_URL: 'https://umami.example.com/api/send',
+      }),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+    vi.doMock('#lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
 
     const { handle } = await import('../hooks.server.js');
 
@@ -159,11 +167,13 @@ describe('hooks.server — lang transform and tracking', () => {
   });
 
   it('detects de lang segment and tracks with de language', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { UMAMI_API_URL: 'https://umami.example.com/api/send' },
-    }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
-    vi.doMock('$lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv({
+        UMAMI_API_URL: 'https://umami.example.com/api/send',
+      }),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+    vi.doMock('#lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
 
     const { handle } = await import('../hooks.server.js');
 
@@ -192,11 +202,13 @@ describe('hooks.server — lang transform and tracking', () => {
   });
 
   it('detects en lang segment and tracks with en language', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { UMAMI_API_URL: 'https://umami.example.com/api/send' },
-    }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
-    vi.doMock('$lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv({
+        UMAMI_API_URL: 'https://umami.example.com/api/send',
+      }),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+    vi.doMock('#lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
 
     const { handle } = await import('../hooks.server.js');
 
@@ -225,11 +237,13 @@ describe('hooks.server — lang transform and tracking', () => {
   });
 
   it('emits a 404 event (not a pageview) for 404 HTML responses', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { UMAMI_API_URL: 'https://umami.example.com/api/send' },
-    }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
-    vi.doMock('$lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv({
+        UMAMI_API_URL: 'https://umami.example.com/api/send',
+      }),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+    vi.doMock('#lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
 
     const { handle } = await import('../hooks.server.js');
 
@@ -258,11 +272,13 @@ describe('hooks.server — lang transform and tracking', () => {
   });
 
   it('emits a legacy_redirect event before throwing 308', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { UMAMI_API_URL: 'https://umami.example.com/api/send' },
-    }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
-    vi.doMock('$lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv({
+        UMAMI_API_URL: 'https://umami.example.com/api/send',
+      }),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+    vi.doMock('#lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
 
     const { handle } = await import('../hooks.server.js');
 
@@ -285,9 +301,11 @@ describe('hooks.server — lang transform and tracking', () => {
   });
 
   it('applies lang transform in resolve call', async () => {
-    vi.doMock('$env/dynamic/private', () => ({ env: {} }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
-    vi.doMock('$lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv(),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+    vi.doMock('#lib/server/umami.js', () => ({ trackEvent: mockTrackEvent }));
 
     const { handle } = await import('../hooks.server.js');
 
@@ -320,11 +338,13 @@ describe('hooks.server — lang transform and tracking', () => {
 
   it('swallows trackEvent errors via .catch()', async () => {
     const rejectingTrackEvent = vi.fn().mockRejectedValue(new Error('umami down'));
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { UMAMI_API_URL: 'https://umami.example.com/api/send' },
-    }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
-    vi.doMock('$lib/server/umami.js', () => ({ trackEvent: rejectingTrackEvent }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv({
+        UMAMI_API_URL: 'https://umami.example.com/api/send',
+      }),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+    vi.doMock('#lib/server/umami.js', () => ({ trackEvent: rejectingTrackEvent }));
 
     const { handle } = await import('../hooks.server.js');
 

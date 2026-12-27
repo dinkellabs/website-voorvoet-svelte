@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import type { Lang } from '$lib/i18n/route-map.js';
+import type { Lang } from '#lib/i18n/route-map.js';
 
 const langs: Lang[] = ['nl', 'de', 'en'];
 

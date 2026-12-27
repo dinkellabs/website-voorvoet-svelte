@@ -1,4 +1,4 @@
-import * as m from '$lib/paraglide/messages.js';
+import * as m from '#lib/paraglide/messages.js';
 
 /**
  * Schemas emit stable codes (e.g. `phone_invalid`) instead of localized

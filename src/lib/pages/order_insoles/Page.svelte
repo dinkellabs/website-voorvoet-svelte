@@ -1,16 +1,16 @@
 <script lang="ts">
-  import type { Lang } from '$lib/i18n/route-map.js';
-  import { routeFor } from '$lib/i18n/route-map.js';
+  import type { Lang } from '#lib/i18n/route-map.js';
+  import { routeFor } from '#lib/i18n/route-map.js';
   import type { SuperValidated } from 'sveltekit-superforms';
-  import type { OrderFormData } from '$lib/forms/order-schema.js';
-  import type { OrderPairPricing } from '$lib/data/reimbursements-types.js';
-  import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import Section from '$lib/components/Section.svelte';
-  import Container from '$lib/components/Container.svelte';
-  import Title from '$lib/components/Title.svelte';
-  import Button from '$lib/components/Button.svelte';
-  import OrderInsolesForm from '$lib/components/forms/OrderInsolesForm.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  import type { OrderFormData } from '#lib/forms/order-schema.js';
+  import type { OrderPairPricing } from '#lib/data/reimbursements-types.js';
+  import HeroBanner from '#lib/components/HeroBanner.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import Container from '#lib/components/Container.svelte';
+  import Title from '#lib/components/Title.svelte';
+  import Button from '#lib/components/Button.svelte';
+  import OrderInsolesForm from '#lib/components/forms/OrderInsolesForm.svelte';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     lang: Lang;

@@ -1,7 +1,8 @@
-import { env } from '$env/dynamic/private';
-import { building } from '$app/environment';
+import { UMAMI_DEBUG, UMAMI_API_URL, UMAMI_WEBSITE_ID, UMAMI_TIMEOUT_MS } from '$app/env/private';
+
+import { building } from '$app/env';
 import { isbot } from 'isbot';
-import logger from '$lib/server/logger.js';
+import logger from '#lib/server/logger.js';
 
 export type UmamiEvent = {
   // Omit for pageviews — Umami v2 routes events without `name` to the
@@ -17,17 +18,17 @@ export type UmamiEvent = {
   data?: Record<string, string | number | boolean>;
 };
 
-const debugEnabled = (env.UMAMI_DEBUG ?? '').toLowerCase() === 'true';
+const debugEnabled = (UMAMI_DEBUG ?? '').toLowerCase() === 'true';
 
 if (!building) {
-  if (env.UMAMI_API_URL) {
-    if (!env.UMAMI_WEBSITE_ID) {
+  if (UMAMI_API_URL) {
+    if (!UMAMI_WEBSITE_ID) {
       logger.warn(
         'UMAMI_API_URL is set but UMAMI_WEBSITE_ID is empty — events will be rejected by Umami.',
       );
     } else {
       logger.info(
-        { url: env.UMAMI_API_URL, debug: debugEnabled },
+        { url: UMAMI_API_URL, debug: debugEnabled },
         'umami tracking enabled (server-side)',
       );
     }
@@ -46,19 +47,19 @@ if (!building) {
  * @param event - The analytics event to track
  */
 export async function trackEvent(event: UmamiEvent): Promise<void> {
-  const apiUrl = env.UMAMI_API_URL;
-  if (!apiUrl) return;
+  const apiUrl = UMAMI_API_URL;
 
+  if (!apiUrl) return;
   if (isbot(event.userAgent)) return;
 
-  const timeoutMs = parseInt(env.UMAMI_TIMEOUT_MS ?? '1500', 10);
+  const timeoutMs = parseInt(UMAMI_TIMEOUT_MS ?? '1500', 10);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   const payload: Record<string, unknown> = {
     type: 'event',
     payload: {
-      website: env.UMAMI_WEBSITE_ID ?? '',
+      website: UMAMI_WEBSITE_ID ?? '',
       ...(event.name ? { name: event.name } : {}),
       url: event.url,
       hostname: event.hostname,

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { routeFor, type Lang, type PageKey } from '$lib/i18n/route-map.js';
-  import * as m from '$lib/paraglide/messages.js';
+  import { routeFor, type Lang, type PageKey } from '#lib/i18n/route-map.js';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     currentPageKey: PageKey | null;

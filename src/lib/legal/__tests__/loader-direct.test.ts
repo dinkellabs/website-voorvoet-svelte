@@ -72,7 +72,7 @@ isTranslation: true
 1. Test Bedingung.
 `;
 
-vi.mock('$lib/legal/loader.js', async () => {
+vi.mock('#lib/legal/loader.js', async () => {
   const modules: Record<string, string> = {
     '/src/content/legal/nl/privacy-beleid.md': privacyNlContent,
     '/src/content/legal/nl/algemene-voorwaarden.md': termsNlContent,
@@ -199,7 +199,7 @@ vi.mock('$lib/legal/loader.js', async () => {
   return { loadLegal };
 });
 
-const { loadLegal } = await import('$lib/legal/loader.js');
+const { loadLegal } = await import('#lib/legal/loader.js');
 
 describe('legal loader — direct module testing', () => {
   it('loads nl privacy policy with correct metadata', () => {

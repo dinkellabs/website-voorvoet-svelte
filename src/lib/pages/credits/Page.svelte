@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { Lang } from '$lib/i18n/route-map.js';
-  import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import Section from '$lib/components/Section.svelte';
-  import Container from '$lib/components/Container.svelte';
-  import Title from '$lib/components/Title.svelte';
-  import { getPackages, getImageCredits } from '$lib/data/credits.js';
-  import * as m from '$lib/paraglide/messages.js';
+  import type { Lang } from '#lib/i18n/route-map.js';
+  import HeroBanner from '#lib/components/HeroBanner.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import Container from '#lib/components/Container.svelte';
+  import Title from '#lib/components/Title.svelte';
+  import { getPackages, getImageCredits } from '#lib/data/credits.js';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     data: { lang: Lang };

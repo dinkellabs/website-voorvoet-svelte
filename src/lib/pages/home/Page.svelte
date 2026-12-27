@@ -1,20 +1,20 @@
 <script lang="ts">
-  import type { Lang } from '$lib/i18n/route-map.js';
-  import { routeFor } from '$lib/i18n/route-map.js';
-  import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import Section from '$lib/components/Section.svelte';
-  import Container from '$lib/components/Container.svelte';
-  import Button from '$lib/components/Button.svelte';
-  import Title from '$lib/components/Title.svelte';
-  import HeroCTA from '$lib/components/sections/HeroCTA.svelte';
-  import ImageTextSection from '$lib/components/sections/ImageTextSection.svelte';
-  import * as m from '$lib/paraglide/messages.js';
-  import UserMd from '$lib/components/icons/UserMd.svelte';
-  import ExclamationTriangle from '$lib/components/icons/ExclamationTriangle.svelte';
-  import Money from '$lib/components/icons/Money.svelte';
-  import HeartO from '$lib/components/icons/HeartO.svelte';
-  import BuildingO from '$lib/components/icons/BuildingO.svelte';
-  import Child from '$lib/components/icons/Child.svelte';
+  import type { Lang } from '#lib/i18n/route-map.js';
+  import { routeFor } from '#lib/i18n/route-map.js';
+  import HeroBanner from '#lib/components/HeroBanner.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import Container from '#lib/components/Container.svelte';
+  import Button from '#lib/components/Button.svelte';
+  import Title from '#lib/components/Title.svelte';
+  import HeroCTA from '#lib/components/sections/HeroCTA.svelte';
+  import ImageTextSection from '#lib/components/sections/ImageTextSection.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import UserMd from '#lib/components/icons/UserMd.svelte';
+  import ExclamationTriangle from '#lib/components/icons/ExclamationTriangle.svelte';
+  import Money from '#lib/components/icons/Money.svelte';
+  import HeartO from '#lib/components/icons/HeartO.svelte';
+  import BuildingO from '#lib/components/icons/BuildingO.svelte';
+  import Child from '#lib/components/icons/Child.svelte';
 
   interface Props {
     data: { lang: Lang };

@@ -1,12 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({
-  env: { SITE_URL: 'https://voorvoet.nl' },
-}));
+vi.mock('$app/env/private', async () =>
+  (await import('../../test-utils/mock-env.js')).mockEnv({ SITE_URL: 'https://voorvoet.nl' }),
+);
 
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
+vi.mock('$app/env/public', async () => (await import('../../test-utils/mock-env.js')).mockEnv());
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
   dev: false,
   building: false,
 }));
@@ -107,15 +107,15 @@ describe('+layout.server.ts load', () => {
 
   it('includes umamiScriptUrl when PUBLIC_UMAMI_SCRIPT_URL is set', async () => {
     vi.resetModules();
-    vi.doMock('$env/dynamic/public', () => ({
-      env: {
+    vi.doMock('$app/env/public', async () =>
+      (await import('../../test-utils/mock-env.js')).mockEnv({
         PUBLIC_UMAMI_SCRIPT_URL: 'https://umami.example.com/script.js',
         PUBLIC_UMAMI_WEBSITE_ID: 'abc-123',
-      },
-    }));
-    vi.doMock('$env/dynamic/private', () => ({
-      env: { SITE_URL: 'https://voorvoet.nl' },
-    }));
+      }),
+    );
+    vi.doMock('$app/env/private', async () =>
+      (await import('../../test-utils/mock-env.js')).mockEnv({ SITE_URL: 'https://voorvoet.nl' }),
+    );
 
     const { load: loadWithUmami } = await import('../+layout.server.js');
 

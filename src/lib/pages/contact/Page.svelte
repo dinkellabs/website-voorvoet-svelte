@@ -1,13 +1,13 @@
 <script lang="ts">
-  import type { Lang } from '$lib/i18n/route-map.js';
+  import type { Lang } from '#lib/i18n/route-map.js';
   import type { SuperValidated } from 'sveltekit-superforms';
-  import type { ContactFormData } from '$lib/forms/contact-schema.js';
-  import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import Section from '$lib/components/Section.svelte';
-  import Container from '$lib/components/Container.svelte';
-  import Title from '$lib/components/Title.svelte';
-  import ContactForm from '$lib/components/forms/ContactForm.svelte';
-  import * as m from '$lib/paraglide/messages.js';
+  import type { ContactFormData } from '#lib/forms/contact-schema.js';
+  import HeroBanner from '#lib/components/HeroBanner.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import Container from '#lib/components/Container.svelte';
+  import Title from '#lib/components/Title.svelte';
+  import ContactForm from '#lib/components/forms/ContactForm.svelte';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     lang: Lang;

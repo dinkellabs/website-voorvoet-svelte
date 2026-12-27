@@ -1,8 +1,8 @@
 <script lang="ts">
-  import ResponsiveImage from '$lib/components/ResponsiveImage.svelte';
-  import { blog_read_more, blog_published_on } from '$lib/paraglide/messages.js';
-  import { env } from '$env/dynamic/public';
-  import type { BlogPost } from '$lib/blog/types.js';
+  import ResponsiveImage from '#lib/components/ResponsiveImage.svelte';
+  import { blog_read_more, blog_published_on } from '#lib/paraglide/messages.js';
+  import { PUBLIC_BLOG_SHOW_PUBLICATION_DATE } from '$app/env/public';
+  import type { BlogPost } from '#lib/blog/types.js';
 
   interface Props {
     post: BlogPost;
@@ -22,7 +22,7 @@
     class: extraClass = '',
   }: Props = $props();
 
-  const showDate = $derived(env.PUBLIC_BLOG_SHOW_PUBLICATION_DATE === 'true');
+  const showDate = $derived(PUBLIC_BLOG_SHOW_PUBLICATION_DATE === 'true');
 
   function thumbnailPath(storyDir: string, filename: string): string {
     return `/images/page_blog/${storyDir}/${filename}`;

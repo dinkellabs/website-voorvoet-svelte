@@ -1,6 +1,6 @@
-import type { PageKey } from '$lib/i18n/route-map.js';
-import { LANGS, routeFor } from '$lib/i18n/route-map.js';
-import { env } from '$env/dynamic/private';
+import type { PageKey } from '#lib/i18n/route-map.js';
+import { LANGS, routeFor } from '#lib/i18n/route-map.js';
+import { SITE_URL } from '$app/env/private';
 
 /**
  * Builds the hreflang alternate links for a page.
@@ -8,8 +8,7 @@ import { env } from '$env/dynamic/private';
  * Includes all 3 language variants plus `x-default` pointing to nl.
  */
 export function buildAlternates(pageKey: PageKey): Array<{ lang: string; href: string }> {
-  const siteUrl = env.SITE_URL ?? 'https://voorvoet.nl';
-
+  const siteUrl = SITE_URL ?? 'https://voorvoet.nl';
   const alternates: Array<{ lang: string; href: string }> = LANGS.map((l) => ({
     lang: l,
     href: `${siteUrl}${routeFor(pageKey, l)}`,

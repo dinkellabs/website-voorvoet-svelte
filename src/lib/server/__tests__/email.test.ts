@@ -1,15 +1,15 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({
-  env: {
+vi.mock('$app/env/private', async () =>
+  (await import('../../../test-utils/mock-env.js')).mockEnv({
     SMTP_HOST: 'smtp.test.local',
     SMTP_PORT: '587',
     SMTP_USERNAME: 'user@test.local',
     SMTP_PASSWORD: 'secret',
     SMTP_FROM_EMAIL: 'from@test.local',
     SMTP_TO_EMAIL: 'to@test.local',
-  },
-}));
+  }),
+);
 
 const mockSendMail = vi.fn().mockResolvedValue({ messageId: 'test-id' });
 const mockCreateTransport = vi.fn(() => ({ sendMail: mockSendMail }));

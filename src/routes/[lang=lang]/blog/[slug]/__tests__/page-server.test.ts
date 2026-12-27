@@ -1,17 +1,19 @@
 // @vitest-environment node
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({
-  env: { SITE_URL: 'https://voorvoet.nl' },
-}));
+vi.mock('$app/env/private', async () =>
+  (await import('../../../../../test-utils/mock-env.js')).mockEnv({
+    SITE_URL: 'https://voorvoet.nl',
+  }),
+);
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
   dev: false,
   building: false,
 }));
 
 import { load } from '../+page.server.js';
-import { getPostsByLang } from '$lib/blog/loader.js';
+import { getPostsByLang } from '#lib/blog/loader.js';
 
 type SlugResult = {
   post: { slug: string; title: string; summary: string };

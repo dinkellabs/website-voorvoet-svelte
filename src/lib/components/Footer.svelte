@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Lang } from '$lib/i18n/route-map.js';
-  import { routeFor } from '$lib/i18n/route-map.js';
-  import * as m from '$lib/paraglide/messages.js';
+  import type { Lang } from '#lib/i18n/route-map.js';
+  import { routeFor } from '#lib/i18n/route-map.js';
+  import * as m from '#lib/paraglide/messages.js';
   import Container from './Container.svelte';
   import ResponsiveImage from './ResponsiveImage.svelte';
   import Phone from './icons/Phone.svelte';

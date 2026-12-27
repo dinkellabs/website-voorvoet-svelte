@@ -1,12 +1,12 @@
 <script lang="ts">
-  import type { Lang } from '$lib/i18n/route-map.js';
-  import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import Section from '$lib/components/Section.svelte';
-  import Container from '$lib/components/Container.svelte';
-  import Title from '$lib/components/Title.svelte';
-  import Chevron from '$lib/components/icons/Chevron.svelte';
-  import * as m from '$lib/paraglide/messages.js';
-  import type { ReimbursementRow, PricingRow } from '$lib/data/reimbursements-types.js';
+  import type { Lang } from '#lib/i18n/route-map.js';
+  import HeroBanner from '#lib/components/HeroBanner.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import Container from '#lib/components/Container.svelte';
+  import Title from '#lib/components/Title.svelte';
+  import Chevron from '#lib/components/icons/Chevron.svelte';
+  import * as m from '#lib/paraglide/messages.js';
+  import type { ReimbursementRow, PricingRow } from '#lib/data/reimbursements-types.js';
 
   interface Props {
     data: { lang: Lang; reimbursements: ReimbursementRow[]; pricing: PricingRow[] };

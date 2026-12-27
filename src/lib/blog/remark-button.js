@@ -1,7 +1,7 @@
 /**
  * Remark plugin that converts `!button[Label](url)` syntax to `<BlogButton>` component tags.
  *
- * @type {import('unified').Plugin<[], import('mdast').Root>}
+ * @typedef {{ type: string, value?: string, children?: MarkdownNode[] }} MarkdownNode
  */
 
 const SITE_ORIGIN_HTTPS = 'https://voorvoet.nl';
@@ -46,43 +46,29 @@ export function processButtonSyntax(text) {
 }
 
 /**
- * @param {import('mdast').Parent} node
- * @param {(node: import('mdast').Paragraph, index: number, parent: import('mdast').Parent) => void} callback
+ * @param {MarkdownNode} node
+ * @returns {string | null}
  */
-function visitParagraphs(node, callback) {
-  for (let i = 0; i < node.children.length; i++) {
-    const child = node.children[i];
-    if (child.type === 'paragraph') {
-      callback(child, i, node);
-    } else if ('children' in child) {
-      visitParagraphs(child, callback);
-    }
-  }
+function buttonFromParagraph(node) {
+  const [only, ...others] = node.children ?? [];
+  if (node.type !== 'paragraph' || others.length > 0 || only?.type !== 'text') return null;
+
+  const match = /^!button\[([^\]]*)\]\(([^)]*)\)$/.exec((only.value ?? '').trim());
+  const label = match?.[1]?.trim();
+  const href = match?.[2]?.trim();
+  return label && href ? renderButton(label, href) : null;
 }
 
-/** @type {import('unified').Plugin<[], import('mdast').Root>} */
-const remarkButton = () => {
-  return (tree) => {
-    visitParagraphs(tree, (node, index, parent) => {
-      const children = node.children;
-      if (children.length !== 1 || children[0].type !== 'text') return;
+/** @param {MarkdownNode} node */
+function replaceButtons(node) {
+  node.children = node.children?.map((child) => {
+    const button = buttonFromParagraph(child);
+    if (button) return { type: 'html', value: button };
+    replaceButtons(child);
+    return child;
+  });
+}
 
-      const raw = children[0].value.trim();
-
-      const match = /^!button\[([^\]]*)\]\(([^)]*)\)$/.exec(raw);
-      if (!match) return;
-
-      const label = match[1].trim();
-      const href = match[2].trim();
-
-      if (!label || !href) return;
-
-      parent.children[index] = {
-        type: 'html',
-        value: renderButton(label, href),
-      };
-    });
-  };
-};
+const remarkButton = () => replaceButtons;
 
 export default remarkButton;

@@ -54,7 +54,7 @@ repos:
         files: \.(ts|js|svelte)$
 
       - id: env-private-check
-        name: No $env/*/private outside server context
+        name: No $app/env/private outside server context
         language: system
         entry: bash scripts/check-env-private.sh
         pass_filenames: false

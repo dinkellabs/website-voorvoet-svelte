@@ -2,15 +2,15 @@ import { fail, error } from '@sveltejs/kit';
 import { superValidate } from 'sveltekit-superforms';
 import { zod4 as zod } from 'sveltekit-superforms/adapters';
 import type { Action } from '@sveltejs/kit';
-import { orderSchema } from '$lib/forms/order-schema.js';
-import { verifyCapToken } from '$lib/server/cap.js';
-import { sendOrderEmail } from '$lib/server/email.js';
-import { trackEvent } from '$lib/server/umami.js';
-import { orderLimiter } from '$lib/server/rate-limiter.js';
-import { withRequestId } from '$lib/server/logger.js';
-import { langFromParams } from '$lib/i18n/route-map.js';
-import { assertLangForSlug } from '$lib/forms/assert-lang.js';
-import type { FormFailureCode } from '$lib/forms/action-results.js';
+import { orderSchema } from '#lib/forms/order-schema.js';
+import { verifyCapToken } from '#lib/server/cap.js';
+import { sendOrderEmail } from '#lib/server/email.js';
+import { trackEvent } from '#lib/server/umami.js';
+import { orderLimiter } from '#lib/server/rate-limiter.js';
+import { withRequestId } from '#lib/server/logger.js';
+import { langFromParams } from '#lib/i18n/route-map.js';
+import { assertLangForSlug } from '#lib/forms/assert-lang.js';
+import type { FormFailureCode } from '#lib/forms/action-results.js';
 
 export const orderAction: Action = async (event) => {
   const requestId = event.locals.requestId;

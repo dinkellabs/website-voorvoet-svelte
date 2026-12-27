@@ -3,11 +3,11 @@ import createFetchMock from 'vitest-fetch-mock';
 
 const fetchMock = createFetchMock(vi);
 
-vi.mock('$env/dynamic/private', () => ({
-  env: {} as Record<string, string | undefined>,
-}));
+vi.mock('$app/env/private', async () =>
+  (await import('../../../test-utils/mock-env.js')).mockEnv(),
+);
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
   dev: false,
   building: false,
 }));
@@ -43,9 +43,9 @@ describe('trackEvent', () => {
   });
 
   it('is a no-op when UMAMI_API_URL is unset', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: {},
-    }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../../../test-utils/mock-env.js')).mockEnv(),
+    );
 
     const { trackEvent } = await import('../umami.js');
     await trackEvent(baseEvent);
@@ -54,13 +54,13 @@ describe('trackEvent', () => {
   });
 
   it('POSTs expected JSON shape when UMAMI_API_URL is set', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: {
+    vi.doMock('$app/env/private', async () =>
+      (await import('../../../test-utils/mock-env.js')).mockEnv({
         UMAMI_API_URL: 'https://umami.example.com/api/send',
         UMAMI_WEBSITE_ID: 'test-website-id',
         UMAMI_TIMEOUT_MS: '1500',
-      },
-    }));
+      }),
+    );
 
     fetchMock.mockResponseOnce(JSON.stringify({ ok: true }), { status: 200 });
 
@@ -94,12 +94,12 @@ describe('trackEvent', () => {
   });
 
   it('omits payload.ip and X-Forwarded-For when ip is unknown', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: {
+    vi.doMock('$app/env/private', async () =>
+      (await import('../../../test-utils/mock-env.js')).mockEnv({
         UMAMI_API_URL: 'https://umami.example.com/api/send',
         UMAMI_WEBSITE_ID: 'test-website-id',
-      },
-    }));
+      }),
+    );
 
     fetchMock.mockResponseOnce(JSON.stringify({ ok: true }), { status: 200 });
 
@@ -113,12 +113,12 @@ describe('trackEvent', () => {
   });
 
   it('includes name when set (custom event)', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: {
+    vi.doMock('$app/env/private', async () =>
+      (await import('../../../test-utils/mock-env.js')).mockEnv({
         UMAMI_API_URL: 'https://umami.example.com/api/send',
         UMAMI_WEBSITE_ID: 'test-website-id',
-      },
-    }));
+      }),
+    );
 
     fetchMock.mockResponseOnce(JSON.stringify({ ok: true }), { status: 200 });
 
@@ -133,12 +133,12 @@ describe('trackEvent', () => {
   });
 
   it('swallows AbortError on timeout', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: {
+    vi.doMock('$app/env/private', async () =>
+      (await import('../../../test-utils/mock-env.js')).mockEnv({
         UMAMI_API_URL: 'https://umami.example.com/api/send',
         UMAMI_TIMEOUT_MS: '10',
-      },
-    }));
+      }),
+    );
 
     fetchMock.mockResponse(
       () => new Promise((resolve) => setTimeout(() => resolve({ body: '{}', status: 200 }), 200)),
@@ -149,11 +149,11 @@ describe('trackEvent', () => {
   });
 
   it('filters bot user agents', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: {
+    vi.doMock('$app/env/private', async () =>
+      (await import('../../../test-utils/mock-env.js')).mockEnv({
         UMAMI_API_URL: 'https://umami.example.com/api/send',
-      },
-    }));
+      }),
+    );
 
     const { trackEvent } = await import('../umami.js');
     await trackEvent({ ...baseEvent, userAgent: BOT_UA });
@@ -162,11 +162,11 @@ describe('trackEvent', () => {
   });
 
   it('does not throw to caller when fetch rejects', async () => {
-    vi.doMock('$env/dynamic/private', () => ({
-      env: {
+    vi.doMock('$app/env/private', async () =>
+      (await import('../../../test-utils/mock-env.js')).mockEnv({
         UMAMI_API_URL: 'https://umami.example.com/api/send',
-      },
-    }));
+      }),
+    );
 
     fetchMock.mockRejectOnce(new Error('network failure'));
 

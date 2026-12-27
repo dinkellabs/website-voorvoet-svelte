@@ -19,7 +19,7 @@
  * message in the active request locale.
  */
 
-import * as m from '$lib/paraglide/messages.js';
+import * as m from '#lib/paraglide/messages.js';
 
 export function capWidgetI18nProps(): Record<string, string> {
   return {

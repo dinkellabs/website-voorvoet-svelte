@@ -1,5 +1,5 @@
 import pino from 'pino';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 
 const logger = pino({
   level: dev ? 'debug' : 'info',
@@ -22,7 +22,11 @@ const logger = pino({
     ? {
         transport: {
           target: 'pino-pretty',
-          options: { colorize: true, translateTime: 'SYS:HH:MM:ss', ignore: 'pid,hostname' },
+          options: {
+            colorize: true,
+            translateTime: 'SYS:HH:MM:ss',
+            ignore: 'pid,hostname',
+          },
         },
       }
     : {}),

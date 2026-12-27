@@ -1,20 +1,20 @@
 // @vitest-environment node
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({
-  env: {
+vi.mock('$app/env/private', async () =>
+  (await import('../../../test-utils/mock-env.js')).mockEnv({
     SITE_URL: 'https://voorvoet.nl',
-  },
-}));
+  }),
+);
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
   dev: false,
   building: false,
 }));
 
 import { GET } from '../+server.js';
-import { ROUTE_MAP, LANGS } from '$lib/i18n/route-map.js';
-import { getPostsByLang } from '$lib/blog/loader.js';
+import { ROUTE_MAP, LANGS } from '#lib/i18n/route-map.js';
+import { getPostsByLang } from '#lib/blog/loader.js';
 
 describe('sitemap.xml', () => {
   const makeRequest = () => new Request('https://voorvoet.nl/sitemap.xml', { method: 'GET' });

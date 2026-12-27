@@ -1,21 +1,12 @@
+import type { Handle } from '@sveltejs/kit/hooks';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('$app/environment', () => ({
-  dev: true,
-  building: false,
-}));
-
-vi.mock('$lib/server/umami.js', () => ({
-  trackEvent: vi.fn(),
-}));
+vi.mock('$app/env', () => ({ dev: true, building: false }));
+vi.mock('#lib/server/umami.js', () => ({ trackEvent: vi.fn() }));
 
 const mockLog = { info: vi.fn(), warn: vi.fn(), debug: vi.fn(), error: vi.fn() };
-vi.mock('$lib/server/logger.js', () => ({
-  default: mockLog,
-  withRequestId: vi.fn(() => mockLog),
-}));
 
-import type { Handle } from '@sveltejs/kit';
+vi.mock('#lib/server/logger.js', () => ({ default: mockLog, withRequestId: vi.fn(() => mockLog) }));
 
 function makeEvent(pathname: string) {
   return {
@@ -44,8 +35,10 @@ describe('/health fastpath', () => {
   });
 
   async function getResponse() {
-    vi.doMock('$env/dynamic/private', () => ({ env: {} }));
-    vi.doMock('$env/dynamic/public', () => ({ env: {} }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv(),
+    );
+    vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
     const { handle } = await import('../hooks.server.js');
     const event = makeEvent('/health');
     const resolve = vi.fn().mockResolvedValue(

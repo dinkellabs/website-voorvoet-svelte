@@ -1,5 +1,5 @@
-import type { Lang } from '$lib/i18n/route-map.js';
-import type { PageKey } from '$lib/i18n/route-map.js';
+import type { Lang } from '#lib/i18n/route-map.js';
+import type { PageKey } from '#lib/i18n/route-map.js';
 
 export interface LegalDocument {
   title: string;

@@ -137,8 +137,9 @@ When opening a PR, include:
 
 1. Add to `.env.example` with a safe default or placeholder.
 2. Document in `docs/DEPLOY.md` under the env-var table.
-3. Use `$env/dynamic/private` for server-only secrets and `$env/dynamic/public` for client-visible values.
-4. Never import `$env/dynamic/private` from a file that is also imported in client-side code.
+3. Declare it in `src/env.ts`; SvelteKit only exposes variables listed there.
+4. Import server-only secrets from `$app/env/private` and client-visible values from `$app/env/public`.
+5. Never import `$app/env/private` from a file that is also imported in client-side code.
 
 ## Code Style
 

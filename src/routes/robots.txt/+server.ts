@@ -1,10 +1,10 @@
-import { env } from '$env/dynamic/public';
-import { env as privateEnv } from '$env/dynamic/private';
+import { PUBLIC_DISALLOW_INDEXING } from '$app/env/public';
+import { SITE_URL } from '$app/env/private';
 import type { RequestHandler } from '@sveltejs/kit';
 
 export const GET: RequestHandler = () => {
-  const disallow = env.PUBLIC_DISALLOW_INDEXING === 'true';
-  const siteUrl = privateEnv.SITE_URL ?? 'https://voorvoet.nl';
+  const disallow = PUBLIC_DISALLOW_INDEXING === 'true';
+  const siteUrl = SITE_URL ?? 'https://voorvoet.nl';
 
   const body = disallow
     ? `User-agent: *\nDisallow: /\n`

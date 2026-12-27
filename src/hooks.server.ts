@@ -1,13 +1,14 @@
-import { redirect, type Handle, type HandleServerError } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { randomUUID } from 'crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { building } from '$app/environment';
-import { env } from '$env/dynamic/private';
-import { env as pubEnv } from '$env/dynamic/public';
-import logger, { withRequestId } from '$lib/server/logger.js';
-import { trackEvent } from '$lib/server/umami.js';
-import { overwriteServerAsyncLocalStorage } from '$lib/paraglide/runtime.js';
-import { PRODUCTION_HOSTNAMES } from '$lib/server/config.js';
+import { building } from '$app/env';
+import { ALIAS_HOSTNAMES, CAP_ENABLED, UMAMI_API_URL } from '$app/env/private';
+import { PUBLIC_SITE_URL, PUBLIC_UMAMI_SCRIPT_URL } from '$app/env/public';
+import logger, { withRequestId } from '#lib/server/logger.js';
+import { trackEvent } from '#lib/server/umami.js';
+import { overwriteServerAsyncLocalStorage } from '#lib/paraglide/runtime.js';
+import { PRODUCTION_HOSTNAMES } from '#lib/server/config.js';
 
 // ─── Paraglide SSR locale ─────────────────────────────────────────────────────
 //
@@ -55,7 +56,7 @@ const SKIP_TRACKING_PREFIXES = ['/health', '/sitemap.xml', '/robots.txt', '/csp-
 
 function aliasHostnames(): Set<string> {
   return new Set(
-    (env.ALIAS_HOSTNAMES ?? '')
+    (ALIAS_HOSTNAMES ?? '')
       .split(',')
       .map((host) => host.trim().toLowerCase())
       .filter(Boolean),
@@ -63,7 +64,7 @@ function aliasHostnames(): Set<string> {
 }
 
 function canonicalOrigin(): URL | null {
-  const siteUrl = pubEnv.PUBLIC_SITE_URL;
+  const siteUrl = PUBLIC_SITE_URL;
   if (!siteUrl) return null;
   try {
     return new URL(siteUrl);
@@ -104,7 +105,7 @@ function safeReferrerHost(referrer: string | undefined): string {
 // throws.
 function isRealProductionHost(): boolean {
   if (building) return false;
-  const siteUrl = pubEnv.PUBLIC_SITE_URL;
+  const siteUrl = PUBLIC_SITE_URL;
   if (!siteUrl) return true;
   try {
     return (PRODUCTION_HOSTNAMES as readonly string[]).includes(new URL(siteUrl).hostname);
@@ -114,7 +115,7 @@ function isRealProductionHost(): boolean {
 }
 
 if (isRealProductionHost()) {
-  const capEnabled = (env.CAP_ENABLED ?? 'false').toLowerCase() === 'true';
+  const capEnabled = (CAP_ENABLED ?? 'false').toLowerCase() === 'true';
   if (!capEnabled) {
     logger.warn('CAP_ENABLED is not "true" in production — forms are unprotected against bots.');
   }
@@ -123,14 +124,14 @@ if (isRealProductionHost()) {
 // ─── CSP ─────────────────────────────────────────────────────────────────────
 
 // The base CSP (with auto-computed hashes for SvelteKit's inline scripts) is
-// set by SvelteKit itself via `kit.csp.directives` in svelte.config.js. We only
+// set by SvelteKit itself via `csp.directives` in vite.config.ts. We only
 // append origins that depend on runtime env vars (Umami's URLs) by editing the
 // header SvelteKit already wrote.
 function appendUmamiToCsp(existing: string): string {
-  const umamiScriptOrigin = pubEnv.PUBLIC_UMAMI_SCRIPT_URL
-    ? new URL(pubEnv.PUBLIC_UMAMI_SCRIPT_URL).origin
+  const umamiScriptOrigin = PUBLIC_UMAMI_SCRIPT_URL
+    ? new URL(PUBLIC_UMAMI_SCRIPT_URL).origin
     : null;
-  const umamiApiOrigin = env.UMAMI_API_URL ? new URL(env.UMAMI_API_URL).origin : null;
+  const umamiApiOrigin = UMAMI_API_URL ? new URL(UMAMI_API_URL).origin : null;
 
   if (!umamiScriptOrigin && !umamiApiOrigin) return existing;
 
@@ -161,8 +162,10 @@ export const handle: Handle = async ({ event, resolve }) => {
   // If the upstream reverse proxy stamps X-Request-Id, reuse it so its access
   // log and our pino logs share a correlation ID. Otherwise mint a UUID here.
   const inboundRequestId = event.request.headers.get('x-request-id');
+
   const requestId =
     inboundRequestId && /^[\w-]{1,128}$/.test(inboundRequestId) ? inboundRequestId : randomUUID();
+
   event.locals.requestId = requestId;
 
   const { pathname } = event.url;
@@ -188,7 +191,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   const requestHost = event.url.hostname.toLowerCase();
   const canonical = canonicalOrigin();
   if (canonical && requestHost !== canonical.hostname && aliasHostnames().has(requestHost)) {
-    if (env.UMAMI_API_URL && !pubEnv.PUBLIC_UMAMI_SCRIPT_URL) {
+    if (UMAMI_API_URL && !PUBLIC_UMAMI_SCRIPT_URL) {
       const userAgent = event.request.headers.get('user-agent') ?? '';
       const referrer = event.request.headers.get('referer') ?? undefined;
       void trackEvent({
@@ -206,12 +209,14 @@ export const handle: Handle = async ({ event, resolve }) => {
         },
       }).catch(() => {});
     }
-    throw redirect(301, `${canonical.origin}${pathname}${event.url.search}`);
+    throw redirect(301, `${canonical.origin}${pathname}${event.url.search}`, {
+      external: [canonical.origin],
+    });
   }
 
   const legacyTarget = LEGACY_REDIRECTS[pathname];
   if (legacyTarget) {
-    if (env.UMAMI_API_URL && !pubEnv.PUBLIC_UMAMI_SCRIPT_URL) {
+    if (UMAMI_API_URL && !PUBLIC_UMAMI_SCRIPT_URL) {
       const userAgent = event.request.headers.get('user-agent') ?? '';
       const referrer = event.request.headers.get('referer') ?? undefined;
       const referrerHost = safeReferrerHost(referrer);
@@ -247,7 +252,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   const isHtml = contentType.includes('text/html');
 
   if (isHtml) {
-    // SvelteKit set a CSP via `kit.csp.directives` (svelte.config.js) which
+    // SvelteKit set a CSP via `csp.directives` (vite.config.ts) which
     // already includes SHA-256 hashes for its inline hydration scripts.
     // Append runtime-only origins (Umami) here.
     const existingCsp = response.headers.get('Content-Security-Policy');
@@ -269,7 +274,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   // double-count pageviews. If both are set we prefer the client-side script
   // because it captures SPA navigations the server can't see.
 
-  const clientSideUmamiActive = !!pubEnv.PUBLIC_UMAMI_SCRIPT_URL;
+  const clientSideUmamiActive = !!PUBLIC_UMAMI_SCRIPT_URL;
 
   const shouldTrack =
     !clientSideUmamiActive &&
@@ -279,7 +284,7 @@ export const handle: Handle = async ({ event, resolve }) => {
     !SKIP_TRACKING_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
   if (shouldTrack && isHtml) {
-    const umamiApiUrl = env.UMAMI_API_URL;
+    const umamiApiUrl = UMAMI_API_URL;
     if (umamiApiUrl) {
       const userAgent = event.request.headers.get('user-agent') ?? '';
       const referrer = event.request.headers.get('referer') ?? undefined;
@@ -305,7 +310,8 @@ export const handle: Handle = async ({ event, resolve }) => {
     isHtml &&
     !SKIP_TRACKING_PREFIXES.some((prefix) => pathname.startsWith(prefix))
   ) {
-    const umamiApiUrl = env.UMAMI_API_URL;
+    const umamiApiUrl = UMAMI_API_URL;
+
     if (umamiApiUrl) {
       const userAgent = event.request.headers.get('user-agent') ?? '';
       const referrer = event.request.headers.get('referer') ?? undefined;
@@ -329,9 +335,14 @@ export const handle: Handle = async ({ event, resolve }) => {
   return response;
 };
 
-export const handleError: HandleServerError = ({ error, event, status, message }) => {
-  const requestId = event.locals.requestId ?? 'no-request-id';
-  const log = withRequestId(requestId);
-  log.error({ err: error, status, path: event.url.pathname }, 'unhandled server error');
-  return { message: message ?? 'Internal Server Error' };
+// Receives every error, including expected ones such as a 404. Those already
+// carry a safe message and appear in the 'response sent' log line, so only
+// failures on our side are logged as errors.
+export const handleError: HandleServerError = ({ kind, error, event }) => {
+  if ((kind === 'app' || kind === 'framework') && error.status < 500) return error;
+
+  const log = withRequestId(event.locals.requestId ?? 'no-request-id');
+  log.error({ err: error, kind, path: event.url.pathname }, 'unhandled server error');
+  if (kind === 'app' || kind === 'framework') return error;
+  return { message: 'Internal Error' };
 };

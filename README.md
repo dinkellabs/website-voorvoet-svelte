@@ -1,6 +1,6 @@
 # VoorVoet Website — SvelteKit
 
-Multilingual podiatry practice website (voorvoet.nl) built with SvelteKit 2 + Svelte 5.
+Multilingual podiatry practice website (voorvoet.nl) built with SvelteKit 3 + Svelte 5.
 
 **Get productive in 10 minutes:**
 
@@ -32,7 +32,7 @@ pnpm dev              # http://localhost:5173
 
 | Layer     | Technology                                      |
 | --------- | ----------------------------------------------- |
-| Framework | SvelteKit 2 + Svelte 5 (runes)                  |
+| Framework | SvelteKit 3 + Svelte 5 (runes)                  |
 | Adapter   | `@sveltejs/adapter-node`                        |
 | i18n      | Paraglide.js (nl, de, en — nl default)          |
 | Blog      | mdsvex (Markdown in `src/content/blog/{lang}/`) |
@@ -188,11 +188,11 @@ Use this command before a deploy when you want a fresh snapshot, or after shippi
 
 `VERSION` in the repo root is the single source of truth for the app version.
 
-- It is read at build time in `svelte.config.js` and exposed to all client and server code as `version` from `$app/environment` (SvelteKit's `kit.version.name`).
+- It is read at build time in `vite.config.ts` and exposed to all client and server code as `version` from `$app/env` (SvelteKit's `version.name`).
 - `package.json`'s `version` field must match. Edit `VERSION`, then run `pnpm version:sync` to update `package.json`. CI runs `pnpm version:check` and fails if the two drift.
 
 ```ts
-import { version } from '$app/environment';
+import { version } from '$app/env';
 // version === content of VERSION file
 ```
 

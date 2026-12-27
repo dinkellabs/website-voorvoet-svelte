@@ -1,6 +1,6 @@
 import { render } from 'svelte/server';
 import type { Component } from 'svelte';
-import type { Lang } from '$lib/i18n/route-map.js';
+import type { Lang } from '#lib/i18n/route-map.js';
 import type { BlogPost } from './types.js';
 
 type GlobModule = {

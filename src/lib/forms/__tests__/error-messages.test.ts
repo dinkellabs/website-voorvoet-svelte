@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$lib/paraglide/messages.js', () => ({
+vi.mock('#lib/paraglide/messages.js', () => ({
   validation_email_invalid: () => 'email_invalid_msg',
   validation_phone_invalid: () => 'phone_invalid_msg',
   validation_phone_required_for_callback: () => 'phone_required_msg',

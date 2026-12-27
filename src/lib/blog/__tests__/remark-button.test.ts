@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { isExternal, renderButton, processButtonSyntax } from '$lib/blog/remark-button.js';
+import { isExternal, renderButton, processButtonSyntax } from '#lib/blog/remark-button.js';
 
 describe('isExternal', () => {
   it('returns true for http URLs not on voorvoet.nl', () => {

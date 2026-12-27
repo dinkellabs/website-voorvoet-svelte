@@ -1,8 +1,8 @@
-import { env } from '$env/dynamic/public';
-import { env as privateEnv } from '$env/dynamic/private';
-import type { PageKey, Lang } from '$lib/i18n/route-map.js';
-import { pageKeyForPath } from '$lib/i18n/route-map.js';
-import { organizationLD } from '$lib/seo/structured-data.js';
+import { PUBLIC_UMAMI_SCRIPT_URL, PUBLIC_UMAMI_WEBSITE_ID } from '$app/env/public';
+import { LINK_PLAN_PORTAL } from '$app/env/private';
+import type { PageKey, Lang } from '#lib/i18n/route-map.js';
+import { pageKeyForPath } from '#lib/i18n/route-map.js';
+import { organizationLD } from '#lib/seo/structured-data.js';
 import type { LayoutServerLoad } from './$types.js';
 
 export const load: LayoutServerLoad = ({ url, params }) => {
@@ -31,15 +31,15 @@ export const load: LayoutServerLoad = ({ url, params }) => {
     siteStructuredData: [organizationLD()],
   };
 
-  if (env.PUBLIC_UMAMI_SCRIPT_URL) {
-    result.umamiScriptUrl = env.PUBLIC_UMAMI_SCRIPT_URL;
-    if (env.PUBLIC_UMAMI_WEBSITE_ID) {
-      result.umamiWebsiteId = env.PUBLIC_UMAMI_WEBSITE_ID;
+  if (PUBLIC_UMAMI_SCRIPT_URL) {
+    result.umamiScriptUrl = PUBLIC_UMAMI_SCRIPT_URL;
+    if (PUBLIC_UMAMI_WEBSITE_ID) {
+      result.umamiWebsiteId = PUBLIC_UMAMI_WEBSITE_ID;
     }
   }
 
-  if (privateEnv.LINK_PLAN_PORTAL) {
-    result.planPortalUrl = privateEnv.LINK_PLAN_PORTAL;
+  if (LINK_PLAN_PORTAL) {
+    result.planPortalUrl = LINK_PLAN_PORTAL;
   }
 
   return result;

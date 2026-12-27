@@ -74,7 +74,7 @@ pageKey: terms_conditions
 1. Test term.
 `;
 
-vi.mock('$lib/legal/loader', async () => {
+vi.mock('#lib/legal/loader.ts', async () => {
   const modules: Record<string, string> = {
     '/src/content/legal/nl/privacy-beleid.md': nlPrivacy,
     '/src/content/legal/nl/algemene-voorwaarden.md': nlTerms,
@@ -136,7 +136,7 @@ vi.mock('$lib/legal/loader', async () => {
   return { loadLegal };
 });
 
-const { loadLegal } = await import('$lib/legal/loader');
+const { loadLegal } = await import('#lib/legal/loader.ts');
 
 describe('legal loader', () => {
   it.each([

@@ -3,8 +3,8 @@ import createFetchMock from 'vitest-fetch-mock';
 
 const fetchMock = createFetchMock(vi);
 
-vi.mock('$env/dynamic/private', () => ({
-  env: {
+vi.mock('$app/env/private', async () =>
+  (await import('../../../test-utils/mock-env.js')).mockEnv({
     CAP_ENABLED: 'false',
     SMTP_HOST: 'smtp.test.local',
     SMTP_PORT: '587',
@@ -12,29 +12,29 @@ vi.mock('$env/dynamic/private', () => ({
     SMTP_PASSWORD: 'pass',
     SMTP_FROM_EMAIL: 'from@test.local',
     SMTP_TO_EMAIL: 'to@test.local',
-  },
-}));
+  }),
+);
 
-vi.mock('$env/dynamic/public', () => ({ env: {} }));
+vi.mock('$app/env/public', async () => (await import('../../../test-utils/mock-env.js')).mockEnv());
 
 const mockTrackEvent = vi.fn().mockResolvedValue(undefined);
-vi.mock('$lib/server/umami', () => ({
+vi.mock('#lib/server/umami.ts', () => ({
   trackEvent: mockTrackEvent,
 }));
 
 const mockSendOrderEmail = vi.fn().mockResolvedValue(undefined);
-vi.mock('$lib/server/email', () => ({
+vi.mock('#lib/server/email.ts', () => ({
   sendContactEmail: vi.fn().mockResolvedValue(undefined),
   sendOrderEmail: mockSendOrderEmail,
 }));
 
 const mockVerifyCap = vi.fn().mockResolvedValue(true);
-vi.mock('$lib/server/cap', () => ({
+vi.mock('#lib/server/cap.ts', () => ({
   verifyCapToken: mockVerifyCap,
 }));
 
 const mockIsLimited = vi.fn().mockResolvedValue(false);
-vi.mock('$lib/server/rate-limiter', () => ({
+vi.mock('#lib/server/rate-limiter.ts', () => ({
   contactLimiter: { isLimited: vi.fn().mockResolvedValue(false) },
   orderLimiter: { isLimited: mockIsLimited },
 }));

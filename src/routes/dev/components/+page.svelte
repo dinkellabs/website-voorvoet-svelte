@@ -1,16 +1,16 @@
 <script lang="ts">
-  import Container from '$lib/components/Container.svelte';
-  import Section from '$lib/components/Section.svelte';
-  import Header from '$lib/components/Header.svelte';
-  import Footer from '$lib/components/Footer.svelte';
-  import HeroBanner from '$lib/components/HeroBanner.svelte';
-  import StarterCTA from '$lib/components/StarterCTA.svelte';
-  import ResponsiveImage from '$lib/components/ResponsiveImage.svelte';
-  import Toast from '$lib/components/Toast.svelte';
-  import LanguageSwitcher from '$lib/components/LanguageSwitcher.svelte';
-  import MobileNav from '$lib/components/MobileNav.svelte';
-  import { toast } from '$lib/stores/toast.svelte.js';
-  import type { Lang, PageKey } from '$lib/i18n/route-map.js';
+  import Container from '#lib/components/Container.svelte';
+  import Section from '#lib/components/Section.svelte';
+  import Header from '#lib/components/Header.svelte';
+  import Footer from '#lib/components/Footer.svelte';
+  import HeroBanner from '#lib/components/HeroBanner.svelte';
+  import StarterCTA from '#lib/components/StarterCTA.svelte';
+  import ResponsiveImage from '#lib/components/ResponsiveImage.svelte';
+  import Toast from '#lib/components/Toast.svelte';
+  import LanguageSwitcher from '#lib/components/LanguageSwitcher.svelte';
+  import MobileNav from '#lib/components/MobileNav.svelte';
+  import { toast } from '#lib/stores/toast.svelte.js';
+  import type { Lang, PageKey } from '#lib/i18n/route-map.js';
 
   const lang: Lang = 'nl';
   const currentPageKey: PageKey = 'home';

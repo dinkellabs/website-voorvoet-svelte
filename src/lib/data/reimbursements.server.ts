@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { REIMBURSEMENTS_DATA_FILE, PRICING_DATA_FILE } from '$app/env/private';
 import type { ReimbursementRow, PricingRow, OrderPairPricing } from './reimbursements-types.js';
 
 const reimbursementsFiles = import.meta.glob<ReimbursementRow[]>('./reimbursements_*.json', {
@@ -62,22 +62,14 @@ export function parseCsv(csv: string): PricingRow[] {
 }
 
 export function getReimbursements(): ReimbursementRow[] {
-  const raw = selectFile(
-    reimbursementsFiles,
-    env.REIMBURSEMENTS_DATA_FILE,
-    DEFAULT_REIMBURSEMENTS_FILE,
-    'Reimbursements',
-  );
+  const raw = selectFile(reimbursementsFiles, REIMBURSEMENTS_DATA_FILE, DEFAULT_REIMBURSEMENTS_FILE, 'Reimbursements');
+
   return raw.filter((r) => r.verzekeraar !== 'Verzekeraar');
 }
 
 export function getPricing(): PricingRow[] {
-  const csv = selectFile(
-    pricingFiles,
-    env.PRICING_DATA_FILE,
-    DEFAULT_PRICING_FILE,
-    'Pricing',
-  );
+  const csv = selectFile(pricingFiles, PRICING_DATA_FILE, DEFAULT_PRICING_FILE, 'Pricing');
+
   return parseCsv(csv);
 }
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ResponsiveImage from '$lib/components/ResponsiveImage.svelte';
+  import ResponsiveImage from '#lib/components/ResponsiveImage.svelte';
 
   interface Props {
     srcFallback: string;

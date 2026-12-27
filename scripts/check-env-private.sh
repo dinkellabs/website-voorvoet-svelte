@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fail if any non-server file imports from $env/*/private.
+# Fail if any non-server file imports from $app/env/private.
 #
 # Allowed paths:
 #   src/lib/server/**
@@ -7,14 +7,14 @@
 #   src/**/+server.ts         (SvelteKit endpoints)
 #   src/**/__tests__/**
 #
-# Wired into pre-commit so a stray private-env import in a client-rendered
+# Wired into CI and pre-commit so a stray private-env import in a client-rendered
 # module gets caught before commit (would otherwise leak the value into the
 # client bundle).
 
 set -e
 
 bad=$(grep -rn --include="*.ts" --include="*.svelte" \
-  'env/dynamic/private\|env/static/private' src/ \
+  'from .*app/env/private\|env/dynamic/private\|env/static/private' src/ \
   | grep -v '/server/' \
   | grep -v '\.server\.ts' \
   | grep -v '+server\.ts' \

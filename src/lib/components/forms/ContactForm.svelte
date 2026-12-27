@@ -3,15 +3,15 @@
   import { superForm } from 'sveltekit-superforms';
   import { zod4Client as zodClient } from 'sveltekit-superforms/adapters';
   import type { SuperValidated } from 'sveltekit-superforms';
-  import { env } from '$env/dynamic/public';
-  import { contactSchema, REQUEST_TYPES } from '$lib/forms/contact-schema.js';
-  import type { ContactFormData } from '$lib/forms/contact-schema.js';
-  import type { FormFailureData } from '$lib/forms/action-results.js';
-  import { capWidgetI18nProps } from '$lib/forms/cap-widget-i18n.js';
-  import { translateFirstError } from '$lib/forms/error-messages.js';
-  import { localizedValidity } from '$lib/forms/localized-validity.js';
-  import { toast } from '$lib/stores/toast.svelte.js';
-  import * as m from '$lib/paraglide/messages.js';
+  import { PUBLIC_CAP_API_ENDPOINT, PUBLIC_CAP_ENABLED } from '$app/env/public';
+  import { contactSchema, REQUEST_TYPES } from '#lib/forms/contact-schema.js';
+  import type { ContactFormData } from '#lib/forms/contact-schema.js';
+  import type { FormFailureData } from '#lib/forms/action-results.js';
+  import { capWidgetI18nProps } from '#lib/forms/cap-widget-i18n.js';
+  import { translateFirstError } from '#lib/forms/error-messages.js';
+  import { localizedValidity } from '#lib/forms/localized-validity.js';
+  import { toast } from '#lib/stores/toast.svelte.js';
+  import * as m from '#lib/paraglide/messages.js';
 
   interface Props {
     data: SuperValidated<ContactFormData>;
@@ -46,8 +46,8 @@
     },
   });
 
-  const apiEndpoint = env.PUBLIC_CAP_API_ENDPOINT ?? '';
-  const capEnabled = (env.PUBLIC_CAP_ENABLED ?? '').toLowerCase() === 'true';
+  const apiEndpoint = PUBLIC_CAP_API_ENDPOINT ?? '';
+  const capEnabled = (PUBLIC_CAP_ENABLED ?? '').toLowerCase() === 'true';
   // See OrderInsolesForm for the rationale — gate the widget on both
   // PUBLIC_CAP_ENABLED and a configured endpoint so dev/staging (where
   // CAP_ENABLED=false on the server) doesn't trap the user on a widget
@@ -67,7 +67,7 @@
 
   onMount(() => {
     if (!capWidget || !showCapWidget) return;
-    void import('$lib/cap-widget-loader.js').then((m) => m.loadCapWidget());
+    void import('#lib/cap-widget-loader.js').then((m) => m.loadCapWidget());
     const onSolve = (e: Event) => {
       const detail = (e as CustomEvent<{ token: string }>).detail;
       $form.capToken = detail.token;

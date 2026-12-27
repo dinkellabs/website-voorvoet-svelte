@@ -1,7 +1,7 @@
-import type { Lang, PageKey } from '$lib/i18n/route-map.js';
-import { PAGE_TITLES, PAGE_DESCRIPTIONS, PAGE_IMAGES } from '$lib/i18n/page-meta.js';
-import { LOCALE_MAP } from '$lib/i18n/locale-map.js';
-import { env } from '$env/dynamic/private';
+import type { Lang, PageKey } from '#lib/i18n/route-map.js';
+import { PAGE_TITLES, PAGE_DESCRIPTIONS, PAGE_IMAGES } from '#lib/i18n/page-meta.js';
+import { LOCALE_MAP } from '#lib/i18n/locale-map.js';
+import { SITE_URL } from '$app/env/private';
 
 export type Meta = {
   title: string;
@@ -38,8 +38,7 @@ export function buildMeta({
   lang: Lang;
   url: string;
 }): Meta {
-  const siteUrl = env.SITE_URL ?? 'https://voorvoet.nl';
-
+  const siteUrl = SITE_URL ?? 'https://voorvoet.nl';
   const title = PAGE_TITLES[lang][pageKey];
   const description = PAGE_DESCRIPTIONS[lang][pageKey];
   const imagePath = PAGE_IMAGES[pageKey];

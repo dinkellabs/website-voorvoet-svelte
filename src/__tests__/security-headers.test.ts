@@ -1,15 +1,10 @@
+import type { Handle } from '@sveltejs/kit/hooks';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
-vi.mock('$app/environment', () => ({
-  dev: true,
-  building: false,
-}));
+vi.mock('$app/env', () => ({ dev: true, building: false }));
+vi.mock('#lib/server/umami.js', () => ({ trackEvent: vi.fn().mockResolvedValue(undefined) }));
 
-vi.mock('$lib/server/umami.js', () => ({
-  trackEvent: vi.fn().mockResolvedValue(undefined),
-}));
-
-vi.mock('$lib/server/logger.js', () => ({
+vi.mock('#lib/server/logger.js', () => ({
   default: { warn: vi.fn(), info: vi.fn(), debug: vi.fn(), error: vi.fn() },
   withRequestId: vi.fn(() => ({
     info: vi.fn(),
@@ -18,8 +13,6 @@ vi.mock('$lib/server/logger.js', () => ({
     error: vi.fn(),
   })),
 }));
-
-import type { Handle } from '@sveltejs/kit';
 
 function makeEvent(pathname: string) {
   return {
@@ -50,8 +43,8 @@ const BASE_CSP = [
 ].join('; ');
 
 async function invokeHandle(pathname: string, contentType: string) {
-  vi.doMock('$env/dynamic/private', () => ({ env: {} }));
-  vi.doMock('$env/dynamic/public', () => ({ env: {} }));
+  vi.doMock('$app/env/private', async () => (await import('../test-utils/mock-env.js')).mockEnv());
+  vi.doMock('$app/env/public', async () => (await import('../test-utils/mock-env.js')).mockEnv());
   const { handle } = await import('../hooks.server.js');
   const event = makeEvent(pathname);
   const headers: Record<string, string> = { 'content-type': contentType };
@@ -113,10 +106,14 @@ describe('CSP and security headers', () => {
 
   it('CSP includes the Umami script origin when PUBLIC_UMAMI_SCRIPT_URL is set', async () => {
     vi.resetModules();
-    vi.doMock('$env/dynamic/private', () => ({ env: {} }));
-    vi.doMock('$env/dynamic/public', () => ({
-      env: { PUBLIC_UMAMI_SCRIPT_URL: 'https://stats.example.com/script.js' },
-    }));
+    vi.doMock('$app/env/private', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv(),
+    );
+    vi.doMock('$app/env/public', async () =>
+      (await import('../test-utils/mock-env.js')).mockEnv({
+        PUBLIC_UMAMI_SCRIPT_URL: 'https://stats.example.com/script.js',
+      }),
+    );
     const { handle } = await import('../hooks.server.js');
     const event = makeEvent('/nl');
     const resolve = vi.fn().mockResolvedValue(

@@ -1,20 +1,20 @@
 import { createHash } from 'node:crypto';
-import { env } from '$env/dynamic/private';
-import { env as pubEnv } from '$env/dynamic/public';
-import { building } from '$app/environment';
-import { withRequestId } from '$lib/server/logger.js';
-import { consumeToken } from '$lib/server/cap-store.js';
-import { isProductionHostname } from '$lib/server/config.js';
+import * as env from '$app/env/private';
+import { PUBLIC_SITE_URL, PUBLIC_CAP_API_ENDPOINT } from '$app/env/public';
+import { building } from '$app/env';
+import { withRequestId } from '#lib/server/logger.js';
+import { consumeToken } from '#lib/server/cap-store.js';
+import { isProductionHostname } from '#lib/server/config.js';
 
 // The gate uses the runtime PUBLIC_SITE_URL hostname rather than the `dev`
-// flag from `$app/environment`, because `dev` is a compile-time constant —
+// flag from `$app/env`, because `dev` is a compile-time constant —
 // the same production bundle runs on both dev.voorvoeten.nl and voorvoeten.nl,
 // so a build-time check can't tell them apart. Skipped during `building`
 // (vite analyse pass: env not loaded). Fail-closed if PUBLIC_SITE_URL is
 // missing or unparseable so a misconfigured prod still trips the guard.
 function isRealProductionHost(): boolean {
   if (building) return false;
-  const siteUrl = pubEnv.PUBLIC_SITE_URL;
+  const siteUrl = PUBLIC_SITE_URL;
   if (!siteUrl) return true;
   try {
     return isProductionHostname(new URL(siteUrl).hostname);
@@ -29,9 +29,8 @@ function isRealProductionHost(): boolean {
 // in real production.
 const dummyMode = env.CAP_DUMMY_MODE === 'always_pass';
 const capEnabled = (env.CAP_ENABLED ?? 'false').toLowerCase() === 'true';
-
 const rawSecret = env.CAP_SECRET ?? '';
-const publicEndpoint = pubEnv.PUBLIC_CAP_API_ENDPOINT ?? '';
+const publicEndpoint = PUBLIC_CAP_API_ENDPOINT ?? '';
 
 if (isRealProductionHost() && !dummyMode) {
   if (!capEnabled) {

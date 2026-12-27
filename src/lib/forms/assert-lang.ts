@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { ROUTE_MAP } from '$lib/i18n/route-map.js';
-import type { Lang, PageKey } from '$lib/i18n/route-map.js';
+import { ROUTE_MAP } from '#lib/i18n/route-map.js';
+import type { Lang, PageKey } from '#lib/i18n/route-map.js';
 
 /**
  * Throws 404 if `lang` does not match the expected slug for `pageKey`.
@@ -19,10 +19,10 @@ import type { Lang, PageKey } from '$lib/i18n/route-map.js';
 export function assertLangForSlug(lang: string, pageKey: PageKey, slug: string): void {
   const expectedPath = ROUTE_MAP[pageKey][lang as Lang];
   if (!expectedPath) {
-    error(404, { message: 'Not found', code: 'LANG_NOT_FOUND' });
+    error(404, 'Not found', { code: 'LANG_NOT_FOUND' });
   }
   const expectedSlug = expectedPath.split('/').pop();
   if (expectedSlug !== slug) {
-    error(404, { message: 'Not found', code: 'SLUG_LANG_MISMATCH' });
+    error(404, 'Not found', { code: 'SLUG_LANG_MISMATCH' });
   }
 }

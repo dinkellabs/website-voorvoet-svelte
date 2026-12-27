@@ -1,17 +1,17 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({
-  env: {
+vi.mock('$app/env/private', async () =>
+  (await import('../test-utils/mock-env.js')).mockEnv({
     ALIAS_HOSTNAMES: 'voorvoeten.nl',
     UMAMI_API_URL: 'https://umami.example.com/api/send',
-  },
-}));
+  }),
+);
 
-vi.mock('$env/dynamic/public', () => ({
-  env: { PUBLIC_SITE_URL: 'https://voorvoet.nl' },
-}));
+vi.mock('$app/env/public', async () =>
+  (await import('../test-utils/mock-env.js')).mockEnv({ PUBLIC_SITE_URL: 'https://voorvoet.nl' }),
+);
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
   dev: false,
   building: false,
 }));
@@ -25,11 +25,11 @@ vi.mock('pino', () => {
 const { mockTrackEvent } = vi.hoisted(() => ({
   mockTrackEvent: vi.fn().mockResolvedValue(undefined),
 }));
-vi.mock('$lib/server/umami.js', () => ({
+vi.mock('#lib/server/umami.js', () => ({
   trackEvent: mockTrackEvent,
 }));
 
-vi.mock('$lib/server/logger.js', () => ({
+vi.mock('#lib/server/logger.js', () => ({
   withRequestId: vi.fn(() => ({
     info: vi.fn(),
     debug: vi.fn(),
